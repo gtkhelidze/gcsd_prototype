@@ -86,7 +86,7 @@
         <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
             <div class="flex items-center gap-2.5">
                 <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="text-slate-300 font-medium">GCSD ოფიციალური პორტალი — V3.7 განახლებული სტრუქტურა</span>
+                <span class="text-slate-300 font-medium">GCSD ოფიციალური პორტალი — V3.8 სრულეკრანიანი ცხრილები</span>
             </div>
             <div class="flex items-center gap-3 sm:gap-4">
                 <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0f172a] hover:bg-blue-600/20 text-sky-400 border border-[#1e293b] hover:border-sky-500/40 transition-all font-medium">
@@ -263,14 +263,14 @@
 
     <script>
         // =========================================================================
-        // 1. STATE & DATA (V3.7 — NEWS TAB RENAMED)
+        // 1. STATE & DATA (V3.8 — FULL-WIDTH BORDERLESS TABLES)
         // =========================================================================
         let currentLang = 'ka';
         let currentRoute = 'home';
         let currentServiceId = 'registration';
         let currentHeroSlide = 1;
         let heroAutoTimer = null;
-        let participantTypeFilter = 'ALL'; // 'ALL' | 'TRADING_MEMBER' | 'CUSTODIAN_BANK'
+        let participantTypeFilter = 'ALL';
 
         const HERO_SLIDES = [
             {
@@ -926,10 +926,11 @@
         // =========================================================================
         // 4. PAGE VIEWS
         // =========================================================================
-        function renderPageHeader(parentLabel, title, subtitle, badge = 'GCSD') {
+        function renderPageHeader(parentLabel, title, subtitle, badge = 'GCSD', isFullWidth = false) {
+            const containerClass = isFullWidth ? 'w-full px-4 sm:px-8' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
             return `
             <div class="bg-gradient-to-b from-[#0d1526] to-[#080e1a] border-b border-[#1e293b] py-9">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="${containerClass}">
                     <nav class="flex items-center flex-wrap gap-2 text-xs text-slate-400 mb-3">
                         <button onclick="navigateTo('home')" class="hover:text-white transition-colors">მთავარი</button>
                         <span>/</span>
@@ -942,7 +943,7 @@
                             ${badge}
                         </span>
                         <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">${title}</h1>
-                        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl leading-relaxed">${subtitle}</p>
+                        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-4xl leading-relaxed">${subtitle}</p>
                     </div>
                 </div>
             </div>`;
@@ -1501,8 +1502,8 @@
                 const custodianCount = PARTICIPANTS_LIST.filter(p => p.category === 'CUSTODIAN_BANK').length;
 
                 return `
-                ${renderPageHeader('მონაწილეები და ემიტენტები', 'მონაწილეები', 'დეპოზიტარის სისტემაში ჩართული მოვაჭრე წევრები (საბროკერო კომპანიები) და კასტოდიანი ბანკები.', 'ბაზრის სუბიექტები')}
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+                ${renderPageHeader('მონაწილეები და ემიტენტები', 'მონაწილეები', 'დეპოზიტარის სისტემაში ჩართული მოვაჭრე წევრები (საბროკერო კომპანიები) და კასტოდიანი ბანკები.', 'ბაზრის სუბიექტები', true)}
+                <div class="w-full px-4 sm:px-8 py-8 space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-4">
                         <div class="flex flex-wrap gap-2">
                             <button onclick="participantTypeFilter='ALL'; navigateTo('participants');" class="px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
@@ -1532,24 +1533,24 @@
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto rounded-2xl border border-[#1e293b] bg-[#0f172a] shadow-xl">
-                        <table class="w-full text-left text-sm whitespace-nowrap">
-                            <thead class="bg-[#0d1526] text-xs uppercase text-slate-300 border-b border-[#1e293b]">
+                    <div class="w-full">
+                        <table class="w-full text-left text-sm border-collapse">
+                            <thead class="bg-[#0d1526] text-xs uppercase text-slate-300 border-y border-[#1e293b]">
                                 <tr>
-                                    <th class="px-5 py-4">მონაწილის დასახელება</th>
-                                    <th class="px-5 py-4">სტატუსი / ტიპი</th>
-                                    <th class="px-5 py-4">საიდენტიფიკაციო ნომერი</th>
-                                    <th class="px-5 py-4">ლიცენზიის ნომერი</th>
-                                    <th class="px-5 py-4">ვებ-გვერდი</th>
-                                    <th class="px-5 py-4">იურიდიული მისამართი</th>
-                                    <th class="px-5 py-4">ტელეფონი</th>
+                                    <th class="px-3 py-3.5">მონაწილის დასახელება</th>
+                                    <th class="px-3 py-3.5">სტატუსი / ტიპი</th>
+                                    <th class="px-3 py-3.5">საიდენტიფიკაციო ნომერი</th>
+                                    <th class="px-3 py-3.5">ლიცენზიის ნომერი</th>
+                                    <th class="px-3 py-3.5">ვებ-გვერდი</th>
+                                    <th class="px-3 py-3.5">იურიდიული მისამართი</th>
+                                    <th class="px-3 py-3.5">ტელეფონი</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-[#1e293b] text-slate-200">
                                 ${filteredParticipants.map(p => `
-                                    <tr class="hover:bg-[#16223b] transition-colors">
-                                        <td class="px-5 py-4 font-bold text-white">${p.name}</td>
-                                        <td class="px-5 py-4">
+                                    <tr class="hover:bg-[#0f172a] transition-colors">
+                                        <td class="px-3 py-3.5 font-bold text-white">${p.name}</td>
+                                        <td class="px-3 py-3.5 whitespace-nowrap">
                                             <span class="px-2.5 py-1 rounded-md text-xs font-semibold ${
                                                 p.category === 'CUSTODIAN_BANK'
                                                     ? 'bg-sky-500/15 text-sky-400 border border-sky-500/30'
@@ -1558,11 +1559,11 @@
                                                 ${p.categoryLabel}
                                             </span>
                                         </td>
-                                        <td class="px-5 py-4 font-mono">${p.idCode}</td>
-                                        <td class="px-5 py-4 font-mono text-slate-300">${p.license}</td>
-                                        <td class="px-5 py-4 font-mono text-sky-400">${p.web}</td>
-                                        <td class="px-5 py-4 text-slate-300">${p.address}</td>
-                                        <td class="px-5 py-4 font-mono text-slate-400">${p.phone || '(+995 32) 2 500 211'}</td>
+                                        <td class="px-3 py-3.5 font-mono whitespace-nowrap">${p.idCode}</td>
+                                        <td class="px-3 py-3.5 font-mono text-slate-300 whitespace-nowrap">${p.license}</td>
+                                        <td class="px-3 py-3.5 font-mono text-sky-400 whitespace-nowrap">${p.web}</td>
+                                        <td class="px-3 py-3.5 text-slate-300">${p.address}</td>
+                                        <td class="px-3 py-3.5 font-mono text-slate-400 whitespace-nowrap">${p.phone || '(+995 32) 2 500 211'}</td>
                                     </tr>
                                 `).join('')}
                             </tbody>
@@ -1572,39 +1573,37 @@
             },
 
             'issuers': () => `
-                ${renderPageHeader('მონაწილეები და ემიტენტები', 'ემიტენტები', 'კომპანიები, რომელთა ფასიანი ქაღალდებიც აღრიცხულია საქართველოს ცენტრალურ დეპოზიტარში.', 'ბაზრის სუბიექტები')}
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-                    <div class="overflow-x-auto rounded-2xl border border-[#1e293b] bg-[#0f172a] shadow-xl">
-                        <table class="w-full text-left text-sm whitespace-nowrap">
-                            <thead class="bg-[#0d1526] text-xs uppercase text-slate-300 border-b border-[#1e293b]">
-                                <tr>
-                                    <th class="px-5 py-4">ფასიანი ქაღალდის ემიტენტი</th>
-                                    <th class="px-5 py-4">საიდენთიფიკაციო კოდი</th>
-                                    <th class="px-5 py-4">საიდენთიფიკაციო კოდის მინიჭების თარიღი</th>
-                                    <th class="px-5 py-4">ვებ-გვერდი</th>
-                                    <th class="px-5 py-4">იურიდიული მისამართი</th>
+                ${renderPageHeader('მონაწილეები და ემიტენტები', 'ემიტენტები', 'კომპანიები, რომელთა ფასიანი ქაღალდებიც აღრიცხულია საქართველოს ცენტრალურ დეპოზიტარში.', 'ბაზრის სუბიექტები', true)}
+                <div class="w-full px-4 sm:px-8 py-8">
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead class="bg-[#0d1526] text-xs uppercase text-slate-300 border-y border-[#1e293b]">
+                            <tr>
+                                <th class="px-3 py-3.5">ფასიანი ქაღალდის ემიტენტი</th>
+                                <th class="px-3 py-3.5">საიდენთიფიკაციო კოდი</th>
+                                <th class="px-3 py-3.5">საიდენთიფიკაციო კოდის მინიჭების თარიღი</th>
+                                <th class="px-3 py-3.5">ვებ-გვერდი</th>
+                                <th class="px-3 py-3.5">იურიდიული მისამართი</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-[#1e293b] text-slate-200">
+                            ${ISSUERS_LIST.map(iss => `
+                                <tr class="hover:bg-[#0f172a] transition-colors">
+                                    <td class="px-3 py-3.5 font-bold text-white">${iss.name}</td>
+                                    <td class="px-3 py-3.5 font-mono text-amber-400 whitespace-nowrap">${iss.idCode}</td>
+                                    <td class="px-3 py-3.5 font-mono whitespace-nowrap">${iss.assignDate}</td>
+                                    <td class="px-3 py-3.5 font-mono text-sky-400 whitespace-nowrap">${iss.web}</td>
+                                    <td class="px-3 py-3.5 text-slate-300">${iss.address}</td>
                                 </tr>
-                            </thead>
-                            <tbody class="divide-y divide-[#1e293b] text-slate-200">
-                                ${ISSUERS_LIST.map(iss => `
-                                    <tr class="hover:bg-[#16223b] transition-colors">
-                                        <td class="px-5 py-4 font-bold text-white">${iss.name}</td>
-                                        <td class="px-5 py-4 font-mono text-amber-400">${iss.idCode}</td>
-                                        <td class="px-5 py-4 font-mono">${iss.assignDate}</td>
-                                        <td class="px-5 py-4 font-mono text-sky-400">${iss.web}</td>
-                                        <td class="px-5 py-4 text-slate-300">${iss.address}</td>
-                                    </tr>
-                                `).join('')}
-                            </tbody>
-                        </table>
-                    </div>
+                            `).join('')}
+                        </tbody>
+                    </table>
                 </div>
             `,
 
             'pension-schemes': () => `
-                ${renderPageHeader('მონაწილეები და ემიტენტები', 'საპენსიო სქემები', 'კომპანიები და საპენსიო სქემები, რომლებსაც ცენტრალური დეპოზიტარი უწევს სპეციალიზებული დეპოზიტარის მომსახურებას.', 'სპეციალიზებული დეპოზიტარი')}
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-                    <div class="p-5 rounded-2xl bg-[#0d1526] border border-[#1e293b] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                ${renderPageHeader('მონაწილეები და ემიტენტები', 'საპენსიო სქემები', 'კომპანიები და საპენსიო სქემები, რომლებსაც ცენტრალური დეპოზიტარი უწევს სპეციალიზებული დეპოზიტარის მომსახურებას.', 'სპეციალიზებული დეპოზიტარი', true)}
+                <div class="w-full px-4 sm:px-8 py-8 space-y-6">
+                    <div class="p-4 rounded-xl bg-[#0d1526] border border-[#1e293b] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <p class="text-sm text-slate-300 leading-relaxed">
                             კომპანიები და საპენსიო სქემები, რომლებსაც ცენტრალური დეპოზიტარი უწევს სპეციალიზებული დეპოზიტარის მომსახურებას.
                         </p>
@@ -1613,43 +1612,41 @@
                         </button>
                     </div>
 
-                    <div class="overflow-x-auto rounded-2xl border border-[#1e293b] bg-[#0f172a] shadow-xl">
-                        <table class="w-full text-left text-sm whitespace-nowrap">
-                            <thead class="bg-[#0d1526] text-xs uppercase text-slate-300 border-b border-[#1e293b]">
-                                <tr>
-                                    <th class="px-5 py-4">საპენსიო სქემის დასახელება</th>
-                                    <th class="px-5 py-4">კომპანია / დამფუძნებელი</th>
-                                    <th class="px-5 py-4">საიდენტიფიკაციო ნომერი</th>
-                                    <th class="px-5 py-4">მომსახურების ტიპი</th>
-                                    <th class="px-5 py-4">ხელშეკრულების თარიღი</th>
-                                    <th class="px-5 py-4">ვებ-გვერდი</th>
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead class="bg-[#0d1526] text-xs uppercase text-slate-300 border-y border-[#1e293b]">
+                            <tr>
+                                <th class="px-3 py-3.5">საპენსიო სქემის დასახელება</th>
+                                <th class="px-3 py-3.5">კომპანია / დამფუძნებელი</th>
+                                <th class="px-3 py-3.5">საიდენტიფიკაციო ნომერი</th>
+                                <th class="px-3 py-3.5">მომსახურების ტიპი</th>
+                                <th class="px-3 py-3.5">ხელშეკრულების თარიღი</th>
+                                <th class="px-3 py-3.5">ვებ-გვერდი</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-[#1e293b] text-slate-200">
+                            ${PENSION_SCHEMES_LIST.map(ps => `
+                                <tr class="hover:bg-[#0f172a] transition-colors">
+                                    <td class="px-3 py-3.5 font-bold text-white">${ps.name}</td>
+                                    <td class="px-3 py-3.5 text-slate-300">${ps.company}</td>
+                                    <td class="px-3 py-3.5 font-mono text-amber-400 whitespace-nowrap">${ps.idCode}</td>
+                                    <td class="px-3 py-3.5">
+                                        <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                            ${ps.serviceType}
+                                        </span>
+                                    </td>
+                                    <td class="px-3 py-3.5 font-mono text-slate-300 whitespace-nowrap">${ps.startDate}</td>
+                                    <td class="px-3 py-3.5 font-mono text-sky-400 whitespace-nowrap">${ps.web}</td>
                                 </tr>
-                            </thead>
-                            <tbody class="divide-y divide-[#1e293b] text-slate-200">
-                                ${PENSION_SCHEMES_LIST.map(ps => `
-                                    <tr class="hover:bg-[#16223b] transition-colors">
-                                        <td class="px-5 py-4 font-bold text-white">${ps.name}</td>
-                                        <td class="px-5 py-4 text-slate-300">${ps.company}</td>
-                                        <td class="px-5 py-4 font-mono text-amber-400">${ps.idCode}</td>
-                                        <td class="px-5 py-4">
-                                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                                                ${ps.serviceType}
-                                            </span>
-                                        </td>
-                                        <td class="px-5 py-4 font-mono text-slate-300">${ps.startDate}</td>
-                                        <td class="px-5 py-4 font-mono text-sky-400">${ps.web}</td>
-                                    </tr>
-                                `).join('')}
-                            </tbody>
-                        </table>
-                    </div>
+                            `).join('')}
+                        </tbody>
+                    </table>
                 </div>
             `,
 
             'investment-funds': () => `
-                ${renderPageHeader('მონაწილეები და ემიტენტები', 'საინვესტიციო ფონდები', 'საინვესტიციო ფონდები და აქტივების მმართველი კომპანიები, რომლებსაც ეწევათ სპეციალიზებული დეპოზიტარის მომსახურება.', 'სპეციალიზებული დეპოზიტარი')}
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-                    <div class="p-5 rounded-2xl bg-[#0d1526] border border-[#1e293b] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                ${renderPageHeader('მონაწილეები და ემიტენტები', 'საინვესტიციო ფონდები', 'საინვესტიციო ფონდები და აქტივების მმართველი კომპანიები, რომლებსაც ეწევათ სპეციალიზებული დეპოზიტარის მომსახურება.', 'სპეციალიზებული დეპოზიტარი', true)}
+                <div class="w-full px-4 sm:px-8 py-8 space-y-6">
+                    <div class="p-4 rounded-xl bg-[#0d1526] border border-[#1e293b] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <p class="text-sm text-slate-300 leading-relaxed">
                             საინვესტიციო ფონდები და აქტივების მმართველი კომპანიები, რომლებსაც ეწევათ სპეციალიზებული დეპოზიტარის მომსახურება.
                         </p>
@@ -1658,36 +1655,34 @@
                         </button>
                     </div>
 
-                    <div class="overflow-x-auto rounded-2xl border border-[#1e293b] bg-[#0f172a] shadow-xl">
-                        <table class="w-full text-left text-sm whitespace-nowrap">
-                            <thead class="bg-[#0d1526] text-xs uppercase text-slate-300 border-b border-[#1e293b]">
-                                <tr>
-                                    <th class="px-5 py-4">საინვესტიციო ფონდის დასახელება</th>
-                                    <th class="px-5 py-4">ფონდის ტიპი</th>
-                                    <th class="px-5 py-4">აქტივების მმართველი კომპანია</th>
-                                    <th class="px-5 py-4">საიდენტიფიკაციო ნომერი</th>
-                                    <th class="px-5 py-4">სარეგისტრაციო კოდი</th>
-                                    <th class="px-5 py-4">ვებ-გვერდი</th>
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead class="bg-[#0d1526] text-xs uppercase text-slate-300 border-y border-[#1e293b]">
+                            <tr>
+                                <th class="px-3 py-3.5">საინვესტიციო ფონდის დასახელება</th>
+                                <th class="px-3 py-3.5">ფონდის ტიპი</th>
+                                <th class="px-3 py-3.5">აქტივების მმართველი კომპანია</th>
+                                <th class="px-3 py-3.5">საიდენტიფიკაციო ნომერი</th>
+                                <th class="px-3 py-3.5">სარეგისტრაციო კოდი</th>
+                                <th class="px-3 py-3.5">ვებ-გვერდი</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-[#1e293b] text-slate-200">
+                            ${INVESTMENT_FUNDS_LIST.map(f => `
+                                <tr class="hover:bg-[#0f172a] transition-colors">
+                                    <td class="px-3 py-3.5 font-bold text-white">${f.fundName}</td>
+                                    <td class="px-3 py-3.5">
+                                        <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                                            ${f.fundType}
+                                        </span>
+                                    </td>
+                                    <td class="px-3 py-3.5 text-slate-200 font-medium">${f.amc}</td>
+                                    <td class="px-3 py-3.5 font-mono text-amber-400 whitespace-nowrap">${f.idCode}</td>
+                                    <td class="px-3 py-3.5 font-mono text-slate-300 whitespace-nowrap">${f.regNumber}</td>
+                                    <td class="px-3 py-3.5 font-mono text-sky-400 whitespace-nowrap">${f.web}</td>
                                 </tr>
-                            </thead>
-                            <tbody class="divide-y divide-[#1e293b] text-slate-200">
-                                ${INVESTMENT_FUNDS_LIST.map(f => `
-                                    <tr class="hover:bg-[#16223b] transition-colors">
-                                        <td class="px-5 py-4 font-bold text-white">${f.fundName}</td>
-                                        <td class="px-5 py-4">
-                                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                                                ${f.fundType}
-                                            </span>
-                                        </td>
-                                        <td class="px-5 py-4 text-slate-200 font-medium">${f.amc}</td>
-                                        <td class="px-5 py-4 font-mono text-amber-400">${f.idCode}</td>
-                                        <td class="px-5 py-4 font-mono text-slate-300">${f.regNumber}</td>
-                                        <td class="px-5 py-4 font-mono text-sky-400">${f.web}</td>
-                                    </tr>
-                                `).join('')}
-                            </tbody>
-                        </table>
-                    </div>
+                            `).join('')}
+                        </tbody>
+                    </table>
                 </div>
             `,
 
@@ -1706,9 +1701,9 @@
                 const uniqueTypes = [...new Set(SECURITIES_LIST.map(s => s.type))];
 
                 return `
-                ${renderPageHeader('ფასიანი ქაღალდები', 'დაშვებული ფასიანი ქაღალდები', 'დეპოზიტარში რეგისტრირებული ფასიანი ქაღალდების სრული 14-სვეტიანი რეესტრი და კომბინირებული ფილტრები.', 'ფასიანი ქაღალდები')}
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-                    <div class="p-5 rounded-2xl bg-[#0f172a] border border-[#1e293b] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${renderPageHeader('ფასიანი ქაღალდები', 'დაშვებული ფასიანი ქაღალდები', 'დეპოზიტარში რეგისტრირებული ფასიანი ქაღალდების სრული 14-სვეტიანი რეესტრი და კომბინირებული ფილტრები.', 'ფასიანი ქაღალდები', true)}
+                <div class="w-full px-4 sm:px-8 py-8 space-y-6">
+                    <div class="p-4 rounded-xl bg-[#0f172a] border border-[#1e293b] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <div>
                             <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1.5">ძიება (ISIN / ემიტენტი / კოდი)</label>
                             <input type="text" value="${secFilters.search}" oninput="secFilters.search=this.value; navigateTo('admitted-securities');" placeholder="მაგ: GE2700604475..." class="w-full px-3.5 py-2 rounded-xl bg-[#080e1a] border border-[#1e293b] text-sm text-white focus:outline-none focus:border-sky-500">
@@ -1744,43 +1739,43 @@
                         <button onclick="secFilters={search:'',currency:'ALL',type:'ALL',exchange:'ALL'}; navigateTo('admitted-securities');" class="text-sky-400 hover:underline">ფილტრების გასუფთავება</button>
                     </div>
 
-                    <div class="overflow-x-auto rounded-2xl border border-[#1e293b] bg-[#0f172a] shadow-xl max-h-[65vh]">
-                        <table class="w-full text-left text-xs whitespace-nowrap">
-                            <thead class="sticky top-0 z-10 bg-[#0d1526] text-[11px] uppercase text-slate-300 border-b border-[#1e293b]">
+                    <div class="w-full">
+                        <table class="w-full text-left text-[12px] border-collapse">
+                            <thead class="sticky top-20 z-10 bg-[#0d1526] text-[10px] uppercase text-slate-300 border-y border-[#1e293b]">
                                 <tr>
-                                    <th class="px-4 py-3.5">ფასიანი ქაღალდის ემიტენტი</th>
-                                    <th class="px-4 py-3.5">ფასიანი ქაღალდის ტიპი</th>
-                                    <th class="px-4 py-3.5">ფ/ქ კოდი</th>
-                                    <th class="px-4 py-3.5">ISIN კოდი</th>
-                                    <th class="px-4 py-3.5">ნომინალური ღირებულება</th>
-                                    <th class="px-4 py-3.5">დენომინაციის ვალუტა</th>
-                                    <th class="px-4 py-3.5">გამოშვების საერთო მოცულობა</th>
-                                    <th class="px-4 py-3.5">გამოშვების თარიღი</th>
-                                    <th class="px-4 py-3.5">დაფარვის თარიღი</th>
-                                    <th class="px-4 py-3.5">საპროცენტო განაკვეთი</th>
-                                    <th class="px-4 py-3.5">კუპონის გადახდის სიხშირე</th>
-                                    <th class="px-4 py-3.5">ივაჭრება ბირჟაზე</th>
-                                    <th class="px-4 py-3.5">საიდენთიფიკაციო კოდი</th>
-                                    <th class="px-4 py-3.5">კოდის მინიჭების თარიღი</th>
+                                    <th class="px-2 py-3 leading-tight">ფასიანი ქაღალდის ემიტენტი</th>
+                                    <th class="px-2 py-3 leading-tight">ფასიანი ქაღალდის ტიპი</th>
+                                    <th class="px-2 py-3 leading-tight">ფ/ქ კოდი</th>
+                                    <th class="px-2 py-3 leading-tight">ISIN კოდი</th>
+                                    <th class="px-2 py-3 leading-tight">ნომინალური ღირებულება</th>
+                                    <th class="px-2 py-3 leading-tight">ვალუტა</th>
+                                    <th class="px-2 py-3 leading-tight">გამოშვების მოცულობა</th>
+                                    <th class="px-2 py-3 leading-tight">გამოშვების თარიღი</th>
+                                    <th class="px-2 py-3 leading-tight">დაფარვის თარიღი</th>
+                                    <th class="px-2 py-3 leading-tight">საპროცენტო განაკვეთი</th>
+                                    <th class="px-2 py-3 leading-tight">კუპონის სიხშირე</th>
+                                    <th class="px-2 py-3 leading-tight">ბირჟა</th>
+                                    <th class="px-2 py-3 leading-tight">საიდენთ. კოდი</th>
+                                    <th class="px-2 py-3 leading-tight">კოდის მინიჭების თარიღი</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-[#1e293b] text-slate-200">
                                 ${filtered.map(s => `
-                                    <tr class="hover:bg-[#16223b] transition-colors">
-                                        <td class="px-4 py-3.5 font-bold text-white">${s.issuer}</td>
-                                        <td class="px-4 py-3.5">${s.type}</td>
-                                        <td class="px-4 py-3.5 font-mono text-sky-400">${s.code}</td>
-                                        <td class="px-4 py-3.5 font-mono font-bold text-amber-400">${s.isin}</td>
-                                        <td class="px-4 py-3.5 font-mono">${s.nominal}</td>
-                                        <td class="px-4 py-3.5 font-mono font-semibold">${s.currency}</td>
-                                        <td class="px-4 py-3.5 font-mono text-emerald-400 font-semibold">${s.totalVolume}</td>
-                                        <td class="px-4 py-3.5 font-mono">${s.issueDate}</td>
-                                        <td class="px-4 py-3.5 font-mono">${s.maturityDate}</td>
-                                        <td class="px-4 py-3.5 font-mono text-sky-300">${s.interestRate}</td>
-                                        <td class="px-4 py-3.5">${s.couponFreq}</td>
-                                        <td class="px-4 py-3.5"><span class="px-2 py-0.5 rounded bg-[#080e1a] border border-[#1e293b] font-mono text-white">${s.exchange}</span></td>
-                                        <td class="px-4 py-3.5 font-mono text-slate-400">${s.idCode}</td>
-                                        <td class="px-4 py-3.5 font-mono text-slate-400">${s.assignDate}</td>
+                                    <tr class="hover:bg-[#0f172a] transition-colors">
+                                        <td class="px-2 py-3 font-bold text-white leading-snug">${s.issuer}</td>
+                                        <td class="px-2 py-3 leading-snug">${s.type}</td>
+                                        <td class="px-2 py-3 font-mono text-sky-400 whitespace-nowrap">${s.code}</td>
+                                        <td class="px-2 py-3 font-mono font-bold text-amber-400 whitespace-nowrap">${s.isin}</td>
+                                        <td class="px-2 py-3 font-mono whitespace-nowrap">${s.nominal}</td>
+                                        <td class="px-2 py-3 font-mono font-semibold whitespace-nowrap">${s.currency}</td>
+                                        <td class="px-2 py-3 font-mono text-emerald-400 font-semibold whitespace-nowrap">${s.totalVolume}</td>
+                                        <td class="px-2 py-3 font-mono whitespace-nowrap">${s.issueDate}</td>
+                                        <td class="px-2 py-3 font-mono whitespace-nowrap">${s.maturityDate}</td>
+                                        <td class="px-2 py-3 font-mono text-sky-300 leading-snug">${s.interestRate}</td>
+                                        <td class="px-2 py-3 leading-snug">${s.couponFreq}</td>
+                                        <td class="px-2 py-3 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded bg-[#0f172a] border border-[#1e293b] font-mono text-white">${s.exchange}</span></td>
+                                        <td class="px-2 py-3 font-mono text-slate-400 whitespace-nowrap">${s.idCode}</td>
+                                        <td class="px-2 py-3 font-mono text-slate-400 whitespace-nowrap">${s.assignDate}</td>
                                     </tr>
                                 `).join('')}
                             </tbody>
@@ -1790,8 +1785,8 @@
             },
 
             'corporate-actions': () => `
-                ${renderPageHeader('ფასიანი ქაღალდები', 'კორპორაციული ქმედებები', 'კუპონის გადახდები, დივიდენდები, ფონდები და აქციებთან დაკავშირებული სხვა კორპორაციული ქმედებები.', 'Corporate Actions')}
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+                ${renderPageHeader('ფასიანი ქაღალდები', 'კორპორაციული ქმედებები', 'კუპონის გადახდები, დივიდენდები, ფონდები და აქციებთან დაკავშირებული სხვა კორპორაციული ქმედებები.', 'Corporate Actions', true)}
+                <div class="w-full px-4 sm:px-8 py-8 space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#1e293b] pb-4">
                         <div class="flex flex-wrap gap-2">
                             ${[
@@ -2108,39 +2103,39 @@
 
         function renderFixedIncomeTable() {
             return `
-            <div class="overflow-x-auto rounded-2xl border border-[#1e293b] bg-[#0f172a] shadow-xl">
-                <table class="w-full text-left text-xs whitespace-nowrap">
-                    <thead class="bg-[#0d1526] text-[11px] uppercase text-slate-300 border-b border-[#1e293b]">
+            <div class="w-full">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead class="bg-[#0d1526] text-[10px] uppercase text-slate-300 border-y border-[#1e293b]">
                         <tr>
-                            <th class="px-4 py-3.5">No.</th>
-                            <th class="px-4 py-3.5">ემიტენტი / Issuer</th>
-                            <th class="px-4 py-3.5">ISIN</th>
-                            <th class="px-4 py-3.5">CORP</th>
-                            <th class="px-4 py-3.5">Corporate Action Type</th>
-                            <th class="px-4 py-3.5">Payment Date</th>
-                            <th class="px-4 py-3.5">Record Date</th>
-                            <th class="px-4 py-3.5">Calculation Date</th>
-                            <th class="px-4 py-3.5">Processing Status</th>
-                            <th class="px-4 py-3.5">Status</th>
-                            <th class="px-4 py-3.5">Payment Amount CCY</th>
+                            <th class="px-2.5 py-3">No.</th>
+                            <th class="px-2.5 py-3">ემიტენტი / Issuer</th>
+                            <th class="px-2.5 py-3">ISIN</th>
+                            <th class="px-2.5 py-3">CORP</th>
+                            <th class="px-2.5 py-3">Corporate Action Type</th>
+                            <th class="px-2.5 py-3">Payment Date</th>
+                            <th class="px-2.5 py-3">Record Date</th>
+                            <th class="px-2.5 py-3">Calculation Date</th>
+                            <th class="px-2.5 py-3">Processing Status</th>
+                            <th class="px-2.5 py-3">Status</th>
+                            <th class="px-2.5 py-3">Payment Amount CCY</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-[#1e293b] text-slate-200 font-mono">
                         ${CA_FIXED_INCOME.map(r => `
-                            <tr class="hover:bg-[#16223b]">
-                                <td class="px-4 py-3.5">${r.no}</td>
-                                <td class="px-4 py-3.5 font-sans font-bold text-white">${r.issuer}</td>
-                                <td class="px-4 py-3.5 text-amber-400 font-bold">${r.isin}</td>
-                                <td class="px-4 py-3.5 text-slate-300">${r.corp}</td>
-                                <td class="px-4 py-3.5 font-sans font-semibold text-white">${r.type}</td>
-                                <td class="px-4 py-3.5">${r.payDate}</td>
-                                <td class="px-4 py-3.5">${r.recDate}</td>
-                                <td class="px-4 py-3.5">${r.calcDate}</td>
-                                <td class="px-4 py-3.5">
+                            <tr class="hover:bg-[#0f172a] transition-colors">
+                                <td class="px-2.5 py-3 whitespace-nowrap">${r.no}</td>
+                                <td class="px-2.5 py-3 font-sans font-bold text-white leading-snug">${r.issuer}</td>
+                                <td class="px-2.5 py-3 text-amber-400 font-bold whitespace-nowrap">${r.isin}</td>
+                                <td class="px-2.5 py-3 text-slate-300 whitespace-nowrap">${r.corp}</td>
+                                <td class="px-2.5 py-3 font-sans font-semibold text-white">${r.type}</td>
+                                <td class="px-2.5 py-3 whitespace-nowrap">${r.payDate}</td>
+                                <td class="px-2.5 py-3 whitespace-nowrap">${r.recDate}</td>
+                                <td class="px-2.5 py-3 whitespace-nowrap">${r.calcDate}</td>
+                                <td class="px-2.5 py-3 whitespace-nowrap">
                                     <span class="px-2 py-0.5 rounded ${r.procStatus === 'Performed' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-300'}">${r.procStatus}</span>
                                 </td>
-                                <td class="px-4 py-3.5">${r.status}</td>
-                                <td class="px-4 py-3.5 text-sky-400 font-bold">${r.amount}</td>
+                                <td class="px-2.5 py-3 whitespace-nowrap">${r.status}</td>
+                                <td class="px-2.5 py-3 text-sky-400 font-bold whitespace-nowrap">${r.amount}</td>
                             </tr>
                         `).join('')}
                     </tbody>
@@ -2150,81 +2145,77 @@
 
         function renderStockCaTable(rows, heading) {
             return `
-            <div class="space-y-3">
+            <div class="space-y-3 w-full">
                 <h3 class="text-base font-bold text-white">${heading}</h3>
-                <div class="overflow-x-auto rounded-2xl border border-[#1e293b] bg-[#0f172a] shadow-xl">
-                    <table class="w-full text-left text-xs whitespace-nowrap">
-                        <thead class="bg-[#0d1526] text-[11px] uppercase text-slate-300 border-b border-[#1e293b]">
-                            <tr>
-                                <th class="px-4 py-3.5">No.</th>
-                                <th class="px-4 py-3.5">ემიტენტი / Issuer</th>
-                                <th class="px-4 py-3.5">ISIN</th>
-                                <th class="px-4 py-3.5">CORP</th>
-                                <th class="px-4 py-3.5">Corporate Action Type</th>
-                                <th class="px-4 py-3.5">Record Date</th>
-                                <th class="px-4 py-3.5">Payment Date</th>
-                                <th class="px-4 py-3.5">GD per Share</th>
-                                <th class="px-4 py-3.5">Payment Amount</th>
-                                <th class="px-4 py-3.5">CCY</th>
-                                <th class="px-4 py-3.5">Status</th>
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead class="bg-[#0d1526] text-[10px] uppercase text-slate-300 border-y border-[#1e293b]">
+                        <tr>
+                            <th class="px-2.5 py-3">No.</th>
+                            <th class="px-2.5 py-3">ემიტენტი / Issuer</th>
+                            <th class="px-2.5 py-3">ISIN</th>
+                            <th class="px-2.5 py-3">CORP</th>
+                            <th class="px-2.5 py-3">Corporate Action Type</th>
+                            <th class="px-2.5 py-3">Record Date</th>
+                            <th class="px-2.5 py-3">Payment Date</th>
+                            <th class="px-2.5 py-3">GD per Share</th>
+                            <th class="px-2.5 py-3">Payment Amount</th>
+                            <th class="px-2.5 py-3">CCY</th>
+                            <th class="px-2.5 py-3">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#1e293b] text-slate-200 font-mono">
+                        ${rows.map(r => `
+                            <tr class="hover:bg-[#0f172a] transition-colors">
+                                <td class="px-2.5 py-3 whitespace-nowrap">${r.no}</td>
+                                <td class="px-2.5 py-3 font-sans font-bold text-white leading-snug">${r.issuer}</td>
+                                <td class="px-2.5 py-3 text-amber-400 font-bold whitespace-nowrap">${r.isin}</td>
+                                <td class="px-2.5 py-3 whitespace-nowrap">${r.corp}</td>
+                                <td class="px-2.5 py-3 font-sans font-semibold text-white">${r.type}</td>
+                                <td class="px-2.5 py-3 whitespace-nowrap">${r.recDate}</td>
+                                <td class="px-2.5 py-3 whitespace-nowrap">${r.payDate}</td>
+                                <td class="px-2.5 py-3 whitespace-nowrap">${r.perShare}</td>
+                                <td class="px-2.5 py-3 text-emerald-400 font-bold whitespace-nowrap">${r.amount}</td>
+                                <td class="px-2.5 py-3 whitespace-nowrap">${r.ccy}</td>
+                                <td class="px-2.5 py-3 whitespace-nowrap">${r.status}</td>
                             </tr>
-                        </thead>
-                        <tbody class="divide-y divide-[#1e293b] text-slate-200 font-mono">
-                            ${rows.map(r => `
-                                <tr class="hover:bg-[#16223b]">
-                                    <td class="px-4 py-3.5">${r.no}</td>
-                                    <td class="px-4 py-3.5 font-sans font-bold text-white">${r.issuer}</td>
-                                    <td class="px-4 py-3.5 text-amber-400 font-bold">${r.isin}</td>
-                                    <td class="px-4 py-3.5">${r.corp}</td>
-                                    <td class="px-4 py-3.5 font-sans font-semibold text-white">${r.type}</td>
-                                    <td class="px-4 py-3.5">${r.recDate}</td>
-                                    <td class="px-4 py-3.5">${r.payDate}</td>
-                                    <td class="px-4 py-3.5">${r.perShare}</td>
-                                    <td class="px-4 py-3.5 text-emerald-400 font-bold">${r.amount}</td>
-                                    <td class="px-4 py-3.5">${r.ccy}</td>
-                                    <td class="px-4 py-3.5">${r.status}</td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
+                        `).join('')}
+                    </tbody>
+                </table>
             </div>`;
         }
 
         function renderOtherCaTable() {
             return `
-            <div class="space-y-3">
+            <div class="space-y-3 w-full">
                 <h3 class="text-base font-bold text-white">Other Corporate Actions associated with Stocks</h3>
-                <div class="overflow-x-auto rounded-2xl border border-[#1e293b] bg-[#0f172a] shadow-xl">
-                    <table class="w-full text-left text-xs whitespace-nowrap">
-                        <thead class="bg-[#0d1526] text-[11px] uppercase text-slate-300 border-b border-[#1e293b]">
-                            <tr>
-                                <th class="px-4 py-3.5">No.</th>
-                                <th class="px-4 py-3.5">ემიტენტი / Issuer</th>
-                                <th class="px-4 py-3.5">ISIN</th>
-                                <th class="px-4 py-3.5">CORP</th>
-                                <th class="px-4 py-3.5">Corporate Action Type</th>
-                                <th class="px-4 py-3.5">Record Date</th>
-                                <th class="px-4 py-3.5">Corporate Action Date</th>
-                                <th class="px-4 py-3.5">Bonus Ratio</th>
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead class="bg-[#0d1526] text-[10px] uppercase text-slate-300 border-y border-[#1e293b]">
+                        <tr>
+                            <th class="px-2.5 py-3">No.</th>
+                            <th class="px-2.5 py-3">ემიტენტი / Issuer</th>
+                            <th class="px-2.5 py-3">ISIN</th>
+                            <th class="px-2.5 py-3">CORP</th>
+                            <th class="px-2.5 py-3">Corporate Action Type</th>
+                            <th class="px-2.5 py-3">Record Date</th>
+                            <th class="px-2.5 py-3">Corporate Action Date</th>
+                            <th class="px-2.5 py-3">Bonus Ratio</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#1e293b] text-slate-200 font-mono">
+                        ${CA_OTHER.map(r => `
+                            <tr class="hover:bg-[#0f172a] transition-colors">
+                                <td class="px-2.5 py-3 whitespace-nowrap">${r.no}</td>
+                                <td class="px-2.5 py-3 font-sans font-bold text-white leading-snug">${r.issuer}</td>
+                                <td class="px-2.5 py-3 text-amber-400 font-bold whitespace-nowrap">${r.isin}</td>
+                                <td class="px-2.5 py-3 whitespace-nowrap">${r.corp}</td>
+                                <td class="px-2.5 py-3 font-sans font-semibold text-white">${r.type}</td>
+                                <td class="px-2.5 py-3 whitespace-nowrap">${r.recDate}</td>
+                                <td class="px-2.5 py-3 whitespace-nowrap">${r.actionDate}</td>
+                                <td class="px-2.5 py-3 text-sky-400 font-bold whitespace-nowrap">${r.ratio}</td>
                             </tr>
-                        </thead>
-                        <tbody class="divide-y divide-[#1e293b] text-slate-200 font-mono">
-                            ${CA_OTHER.map(r => `
-                                <tr class="hover:bg-[#16223b]">
-                                    <td class="px-4 py-3.5">${r.no}</td>
-                                    <td class="px-4 py-3.5 font-sans font-bold text-white">${r.issuer}</td>
-                                    <td class="px-4 py-3.5 text-amber-400 font-bold">${r.isin}</td>
-                                    <td class="px-4 py-3.5">${r.corp}</td>
-                                    <td class="px-4 py-3.5 font-sans font-semibold text-white">${r.type}</td>
-                                    <td class="px-4 py-3.5">${r.recDate}</td>
-                                    <td class="px-4 py-3.5">${r.actionDate}</td>
-                                    <td class="px-4 py-3.5 text-sky-400 font-bold">${r.ratio}</td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
+                        `).join('')}
+                    </tbody>
+                </table>
             </div>`;
         }
 
