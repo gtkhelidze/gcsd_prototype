@@ -86,7 +86,7 @@
         <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
             <div class="flex items-center gap-2.5">
                 <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="text-slate-300 font-medium">GCSD ოფიციალური პორტალი — V3.5 სპეციფიკაცია და განახლებული სტრუქტურა</span>
+                <span class="text-slate-300 font-medium">GCSD ოფიციალური პორტალი — V3.6 სპეციფიკაცია და განახლებული სტრუქტურა</span>
             </div>
             <div class="flex items-center gap-3 sm:gap-4">
                 <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0f172a] hover:bg-blue-600/20 text-sky-400 border border-[#1e293b] hover:border-sky-500/40 transition-all font-medium">
@@ -158,11 +158,11 @@
         <div class="bg-[#0d1526] border border-[#1e293b] w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden">
             <div class="p-4 border-b border-[#1e293b] flex items-center gap-3">
                 <svg class="w-5 h-5 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                <input type="text" id="global-search-input" oninput="runGlobalSearch(this.value)" placeholder="ძიება ISIN კოდით, ემიტენტით, მონაწილით, საპენსიო სქემით ან ფონდით..." class="w-full bg-transparent text-white text-sm sm:text-base focus:outline-none placeholder-slate-500">
+                <input type="text" id="global-search-input" oninput="runGlobalSearch(this.value)" placeholder="ძიება ISIN კოდით, ემიტენტით, მონაწილით, რეგულატორით ან ფონდით..." class="w-full bg-transparent text-white text-sm sm:text-base focus:outline-none placeholder-slate-500">
                 <button onclick="closeSearchModal()" class="text-xs px-2.5 py-1 rounded-lg bg-[#0f172a] text-slate-400 hover:text-white border border-[#1e293b]">ESC</button>
             </div>
             <div id="global-search-results" class="max-h-[60vh] overflow-y-auto p-4 space-y-3 text-sm">
-                <div class="text-xs text-slate-400 text-center py-6">აკრიფეთ საძიებო სიტყვა (მაგ: <span class="text-sky-400 font-mono">GE2700604319</span>, <span class="text-sky-400">თიბისი</span>, <span class="text-sky-400">საპენსიო</span>, <span class="text-sky-400">ფონდი</span>)</div>
+                <div class="text-xs text-slate-400 text-center py-6">აკრიფეთ საძიებო სიტყვა (მაგ: <span class="text-sky-400 font-mono">GE2700604319</span>, <span class="text-sky-400">თიბისი</span>, <span class="text-sky-400">ეროვნული ბანკი</span>, <span class="text-sky-400">ფონდი</span>)</div>
             </div>
         </div>
     </div>
@@ -255,7 +255,7 @@
                     <span>•</span>
                     <button onclick="navigateTo('documents')" class="hover:text-slate-300 transition-colors">ტარიფები და შაბლონები</button>
                     <span>•</span>
-                    <button onclick="navigateTo('contact')" class="hover:text-slate-300 transition-colors">კონტაქტი</button>
+                    <button onclick="navigateTo('regulators')" class="hover:text-slate-300 transition-colors">რეგულატორის ლინკები</button>
                 </div>
             </div>
         </div>
@@ -263,7 +263,7 @@
 
     <script>
         // =========================================================================
-        // 1. STATE & DATA (V3.5 — ISSUER COLUMN ADDED TO CORPORATE ACTIONS)
+        // 1. STATE & DATA (V3.6 — REGULATOR LINKS PAGE COMPLETE)
         // =========================================================================
         let currentLang = 'ka';
         let currentRoute = 'home';
@@ -313,6 +313,57 @@
         };
 
         let corpActionSubTab = 'fixed-income';
+
+        const REGULATOR_LINKS_DATA = [
+            {
+                category: 'მარეგულირებელი ორგანო',
+                badge: 'NBG',
+                title: 'საქართველოს ეროვნული ბანკი (NBG)',
+                desc: 'ფასიანი ქაღალდების ბაზრის საზედამხედველო ორგანო — ლიცენზირებული მონაწილეების, ცენტრალური დეპოზიტარისა და საფონდო ბირჟის რეგულირება.',
+                domain: 'nbg.gov.ge',
+                url: 'https://nbg.gov.ge'
+            },
+            {
+                category: 'კანონმდებლობა',
+                badge: 'საკანონმდებლო მაცნე',
+                title: 'საქართველოს კანონი „ფასიანი ქაღალდების ბაზრის შესახებ“',
+                desc: 'საქართველოს კაპიტალის ბაზრის მომწესრიგებელი ძირითადი საკანონმდებლო აქტი, რომელიც განსაზღვრავს დეპოზიტარის უფლებამოსილებას და ანგარიშსწორების წესებს.',
+                domain: 'matsne.gov.ge',
+                url: 'https://matsne.gov.ge'
+            },
+            {
+                category: 'კანონმდებლობა',
+                badge: 'საკანონმდებლო მაცნე',
+                title: 'საქართველოს კანონი „საინვესტიციო ფონდების შესახებ“',
+                desc: 'არეგულირებს საინვესტიციო ფონდების საქმიანობასა და სპეციალიზებული დეპოზიტარის საზედამხედველო ფუნქციებს.',
+                domain: 'matsne.gov.ge',
+                url: 'https://matsne.gov.ge'
+            },
+            {
+                category: 'კანონმდებლობა',
+                badge: 'საკანონმდებლო მაცნე',
+                title: 'საქართველოს კანონი „დაგროვებითი პენსიის შესახებ“',
+                desc: 'საპენსიო აქტივების შენახვის, აღრიცხვისა და სპეციალიზებული დეპოზიტარის მომსახურების სამართლებრივი საფუძვლები.',
+                domain: 'matsne.gov.ge',
+                url: 'https://matsne.gov.ge'
+            },
+            {
+                category: 'საერთაშორისო სტანდარტები',
+                badge: 'ANNA / ISO 6166',
+                title: 'ეროვნული ნუმერაციის სააგენტოების ასოციაცია (ANNA)',
+                desc: 'საერთაშორისო საიდენტიფიკაციო ნომრების (ISIN) და ფინანსური ინსტრუმენტების კლასიფიკაციის (CFI) გლობალური სტანდარტები.',
+                domain: 'anna-web.org',
+                url: 'https://www.anna-web.org'
+            },
+            {
+                category: 'საერთაშორისო ასოციაცია',
+                badge: 'AECSD',
+                title: 'ევრაზიის ცენტრალური დეპოზიტარების ასოციაცია (AECSD)',
+                desc: 'რეგიონული ცენტრალური დეპოზიტარების გაერთიანება, საერთაშორისო პრაქტიკისა და ტრანსსასაზღვრო ინფრასტრუქტურის განვითარებისთვის.',
+                domain: 'aecsd.org',
+                url: 'https://aecsd.org'
+            }
+        ];
 
         const SERVICES_DATA = [
             {
@@ -517,7 +568,6 @@
             { name: 'სს „ლიბერთი ბანკი“', idCode: '203828304', assignDate: '08.05.2018', web: 'www.libertybank.ge', address: 'თბილისი, ი. ჭავჭავაძის გამზ. №74' }
         ];
 
-        // მოვაჭრე წევრები (TRADING_MEMBER) და კასტოდიანი ბანკები (CUSTODIAN_BANK)
         let PARTICIPANTS_LIST = [
             { name: 'სს „თიბისი ბანკი“', category: 'CUSTODIAN_BANK', categoryLabel: 'კასტოდიანი ბანკი', idCode: '204854595', license: 'NBG-B-014', web: 'www.tbcbank.ge', address: 'თბილისი, კ. მარჯანიშვილის ქ. №7', phone: '(+995 32) 2 27 27 27' },
             { name: 'სს „საქართველოს ბანკი“', category: 'CUSTODIAN_BANK', categoryLabel: 'კასტოდიანი ბანკი', idCode: '204378869', license: 'NBG-B-001', web: 'www.bankofgeorgia.ge', address: 'თბილისი, გაგარინის ქ. №29ა', phone: '(+995 32) 2 444 444' },
@@ -528,7 +578,6 @@
             { name: 'სს „ჰერითიჯ სექიურითიზ“', category: 'TRADING_MEMBER', categoryLabel: 'მოვაჭრე წევრი', idCode: '205214890', license: 'NBG-BR-012', web: 'www.heritagesecurities.ge', address: 'თბილისი, რუსთაველის გამზ. №24', phone: '(+995 32) 2 99 88 77' }
         ];
 
-        // საპენსიო სქემები
         let PENSION_SCHEMES_LIST = [
             {
                 name: 'სსიპ „საქართველოს საპენსიო ფონდი“ (დაგროვებითი საპენსიო სქემა)',
@@ -559,7 +608,6 @@
             }
         ];
 
-        // საინვესტიციო ფონდები
         let INVESTMENT_FUNDS_LIST = [
             {
                 fundName: 'საინვესტიციო ფონდი „ფორსაით ლარის ფონდი“',
@@ -755,7 +803,8 @@
                 labelEn: 'Rules & Documents',
                 items: [
                     { id: 'rules', labelKa: 'წესები', labelEn: 'Rules', desc: 'ცენტრალური დეპოზიტარის წესები და რეგულაციები (PDF)' },
-                    { id: 'documents', labelKa: 'დოკუმენტები და შაბლონები', labelEn: 'Documents & Templates', desc: 'შესავსები ფორმები, ხელშეკრულებები და ტარიფები' }
+                    { id: 'documents', labelKa: 'დოკუმენტები და შაბლონები', labelEn: 'Documents & Templates', desc: 'შესავსები ფორმები, ხელშეკრულებები და ტარიფები' },
+                    { id: 'regulators', labelKa: 'რეგულატორის ლინკები', labelEn: 'Regulator Links', desc: 'საქართველოს ეროვნული ბანკი, საკანონმდებლო აქტები და ნორმატიული ბაზა' }
                 ]
             },
             {
@@ -1138,7 +1187,9 @@
                                 <h3 class="text-base font-bold text-white">საფინანსო ბაზრის ინფრასტრუქტურა და პარტნიორები</h3>
                                 <p class="text-xs text-slate-400 mt-0.5">ინტეგრირებული საბაზრო სისტემები და საერთაშორისო ორგანიზაციები</p>
                             </div>
-                            <span class="text-[11px] text-slate-500 font-mono">ECOSYSTEM LINKS</span>
+                            <button onclick="navigateTo('regulators')" class="text-xs font-semibold text-sky-400 hover:underline self-start sm:self-auto">
+                                რეგულატორის ლინკები →
+                            </button>
                         </div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                             ${[
@@ -1146,8 +1197,8 @@
                                 { code: 'GSE', name: 'საქართველოს საფონდო ბირჟა', url: 'gse.ge' },
                                 { code: 'ANNA', name: 'ეროვნული ნუმერაციის სააგენტოების ასოციაცია', url: 'anna-web.org' },
                                 { code: 'AECSD', name: 'ევრაზიის ცენტრალური დეპოზიტარების ასოციაცია', url: 'aecsd.org' }
-                            ].map(partner => `
-                                <button onclick="showToast('გადასვლა პარტნიორის ვებგვერდზე: ${partner.url}')" class="p-4 rounded-xl bg-[#0f172a] hover:bg-[#16223b] border border-[#1e293b] hover:border-sky-500/40 text-left transition-all group">
+                            ].map((partner, idx) => `
+                                <button onclick="handlePartnerStripClick(${idx})" class="p-4 rounded-xl bg-[#0f172a] hover:bg-[#16223b] border border-[#1e293b] hover:border-sky-500/40 text-left transition-all group">
                                     <div class="text-sm font-extrabold font-mono text-sky-400 group-hover:text-white transition-colors">${partner.code}</div>
                                     <div class="text-xs text-slate-300 mt-1 leading-snug">${partner.name}</div>
                                     <div class="text-[10px] font-mono text-slate-500 mt-2">${partner.url} ↗</div>
@@ -1942,6 +1993,50 @@
                 </div>
             `,
 
+            'regulators': () => `
+                ${renderPageHeader('წესები და დოკუმენტები', 'რეგულატორის ლინკები', 'მარეგულირებელი ორგანოები, ფასიანი ქაღალდების ბაზრის საკანონმდებლო აქტები და საერთაშორისო სტანდარტების ბმულები.', 'საზედამხედველო და საკანონმდებლო ბაზა')}
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+                    <div class="p-5 rounded-2xl bg-[#0d1526] border border-[#1e293b] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            საქართველოს ფასიანი ქაღალდების ცენტრალური დეპოზიტარის საქმიანობა რეგულირდება საქართველოს ეროვნული ბანკის მიერ და ეფუძნება საქართველოს კანონმდებლობასა და საერთაშორისო დეპოზიტარულ სტანდარტებს.
+                        </p>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="navigateTo('rules')" class="px-3.5 py-2 rounded-xl bg-[#0f172a] hover:bg-[#16223b] border border-[#1e293b] text-xs font-semibold text-sky-400 transition-colors">
+                                GCSD წესები →
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        ${REGULATOR_LINKS_DATA.map(item => `
+                            <div class="p-6 rounded-2xl bg-[#0f172a] hover:bg-[#16223b] border border-[#1e293b] hover:border-sky-500/40 flex flex-col justify-between transition-all shadow-lg">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${item.category}</span>
+                                        <span class="px-2.5 py-0.5 rounded-md bg-blue-600/20 text-sky-400 border border-sky-500/30 text-[11px] font-mono font-semibold">
+                                            ${item.badge}
+                                        </span>
+                                    </div>
+                                    <h3 class="text-base sm:text-lg font-bold text-white leading-snug">
+                                        ${item.title}
+                                    </h3>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed">
+                                        ${item.desc}
+                                    </p>
+                                </div>
+                                <div class="mt-5 pt-4 border-t border-[#1e293b] flex items-center justify-between gap-3">
+                                    <span class="text-xs font-mono text-slate-400">${item.domain}</span>
+                                    <a href="${item.url}" target="_blank" rel="noopener noreferrer" onclick="showToast('გარე ბმულზე გადასვლა: ${item.domain}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white transition-colors shrink-0">
+                                        <span>ბმულზე გადასვლა</span>
+                                        <span>↗</span>
+                                    </a>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `,
+
             'news': () => `
                 ${renderPageHeader('მედიაცენტრი', 'სიახლეები', 'ტექნიკური ინფორმაცია: ფასიანი ქაღალდების დაშვება, დელისტინგი და კორპორაციული განცხადებები.', 'მედიაცენტრი')}
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -2000,6 +2095,16 @@
                 </div>
             `
         };
+
+        function handlePartnerStripClick(idx) {
+            if (idx === 0 || idx === 2) {
+                navigateTo('regulators');
+            } else if (idx === 1) {
+                showToast('გადასვლა პარტნიორის ვებგვერდზე: gse.ge');
+            } else {
+                showToast('გადასვლა პარტნიორის ვებგვერდზე: aecsd.org');
+            }
+        }
 
         function renderFixedIncomeTable() {
             return `
@@ -2137,7 +2242,7 @@
             const box = document.getElementById('global-search-results');
             const query = q.trim().toLowerCase();
             if (!query) {
-                box.innerHTML = `<div class="text-xs text-slate-400 text-center py-6">აკრიფეთ საძიებო სიტყვა (მაგ: <span class="text-sky-400 font-mono">GE2700604319</span>, <span class="text-sky-400">თიბისი</span>, <span class="text-sky-400">საპენსიო</span>, <span class="text-sky-400">ფონდი</span>)</div>`;
+                box.innerHTML = `<div class="text-xs text-slate-400 text-center py-6">აკრიფეთ საძიებო სიტყვა (მაგ: <span class="text-sky-400 font-mono">GE2700604319</span>, <span class="text-sky-400">თიბისი</span>, <span class="text-sky-400">ეროვნული ბანკი</span>, <span class="text-sky-400">ფონდი</span>)</div>`;
                 return;
             }
 
@@ -2150,6 +2255,11 @@
             CA_FIXED_INCOME.forEach(ca => {
                 if (ca.issuer.toLowerCase().includes(query) || ca.isin.toLowerCase().includes(query)) {
                     matches.push({ type: 'კორპორაციული ქმედება', title: `${ca.issuer} — ${ca.isin}`, sub: `${ca.type} • ${ca.amount} (${ca.payDate})`, route: 'corporate-actions' });
+                }
+            });
+            REGULATOR_LINKS_DATA.forEach(reg => {
+                if (reg.title.toLowerCase().includes(query) || reg.desc.toLowerCase().includes(query) || reg.domain.toLowerCase().includes(query)) {
+                    matches.push({ type: 'რეგულატორის ლინკი', title: reg.title, sub: `${reg.category} • ${reg.domain}`, route: 'regulators' });
                 }
             });
             PARTICIPANTS_LIST.forEach(p => {
@@ -2258,7 +2368,7 @@
                                 <li>✅ საპენსიო სქემებისა და საინვესტიციო ფონდების დამატება</li>
                                 <li>✅ ემიტენტებისა და ფ/ქ-ების რეესტრის განახლება</li>
                                 <li>✅ კორპორაციული ქმედებების Excel ცხრილების ატვირთვა</li>
-                                <li>✅ წესებისა და ანგარიშგებების PDF ფაილების ატვირთვა</li>
+                                <li>✅ წესების, დოკუმენტებისა და რეგულატორის ბმულების მართვა</li>
                                 <li>✅ სერვისის პასუხისმგებელი პირების ბიოს და კონტაქტების მართვა</li>
                                 <li>✅ სოც. მედიის შეზღუდული მომხმარებლის როლის მინიჭება</li>
                             </ul>
