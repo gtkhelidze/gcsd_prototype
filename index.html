@@ -86,7 +86,7 @@
         <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
             <div class="flex items-center gap-2.5">
                 <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="text-slate-300 font-medium">GCSD ოფიციალური პორტალი — V3.3 სპეციფიკაცია და განახლებული ვიზუალი</span>
+                <span class="text-slate-300 font-medium">GCSD ოფიციალური პორტალი — V3.4 სპეციფიკაცია და განახლებული სტრუქტურა</span>
             </div>
             <div class="flex items-center gap-3 sm:gap-4">
                 <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0f172a] hover:bg-blue-600/20 text-sky-400 border border-[#1e293b] hover:border-sky-500/40 transition-all font-medium">
@@ -103,24 +103,18 @@
     <header class="sticky top-0 z-40 bg-[#080e1a]/95 backdrop-blur-md border-b border-[#1e293b]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20 gap-3">
-                <!-- Brand Logo (Home) — Transparent Dark-Mode SVG Logo (Georgian Text Only, No White Box) -->
+                <!-- Brand Logo (Home) -->
                 <button onclick="navigateTo('home')" class="flex items-center gap-3.5 text-left group focus:outline-none shrink-0 py-1.5" title="მთავარ გვერდზე დაბრუნება">
-                    <!-- Elliptical Orbital Swoosh in White (#FFFFFF / #E2E8F0) + Bold Geometric CSD in Sky Blue (#38BDF8 / #0088EE) -->
                     <svg class="w-16 h-10 sm:w-[74px] sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]" viewBox="0 0 210 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Upper Elliptical Swoosh Arc -->
                         <path d="M36 45 C62 14, 152 2, 184 23 C192 29, 193 38, 189 45 L173 45 C176 37, 171 29, 158 25 C128 16, 75 26, 54 45 Z" fill="#FFFFFF"/>
-                        <!-- Lower Elliptical Swoosh Arc with Arrowhead -->
                         <path d="M16 69 C9 93, 30 113, 72 113 C109 113, 148 99, 170 77 L123 77 L123 84 L144 84 C124 98, 92 104, 65 101 C38 97, 25 85, 28 69 Z" fill="#E2E8F0"/>
-                        <!-- Bold Geometric 'C', 'S', 'D' in Brand Sky Blue -->
                         <path d="M21 57 C21 50, 26 47, 36 47 L63 47 L61 53 L39 53 C34 53, 32 54.5, 32 57.5 C32 60.5, 34 62, 39 62 L61 62 L59 68 L35 68 C25 68, 21 64.5, 21 57 Z" fill="#38BDF8"/>
                         <path d="M68 53.5 C68 49, 73 47, 83 47 L111 47 L109 53 L85 53 C81 53, 79.5 53.8, 79.5 55 C79.5 56.2, 81 56.8, 86 56.8 L99 56.8 C108 56.8, 112 59, 112 63 C112 67.5, 106 69.5, 95 69.5 L64 69.5 L66 63.5 L93 63.5 C98 63.5, 99.5 62.8, 99.5 61.5 C99.5 60.2, 98 59.5, 92 59.5 L80 59.5 C71 59.5, 68 57.5, 68 53.5 Z" fill="#38BDF8"/>
                         <path d="M122 47 L153 47 C167 47, 174 51.5, 174 58 C174 64.8, 166 69.5, 151 69.5 L116 69.5 L120 56 L132 56 L130 63.2 L149 63.2 C157 63.2, 161 61.2, 161 58 C161 54.8, 157 53, 149 53 L120 53 Z" fill="#38BDF8"/>
                     </svg>
 
-                    <!-- Crisp White Vertical Divider Line -->
                     <div class="w-[1.5px] h-9 bg-white/80 hidden sm:block"></div>
 
-                    <!-- ONLY Georgian Text on 3 Bold White Lines (No English Text) -->
                     <div class="hidden sm:flex flex-col justify-center text-[11px] leading-[1.26] font-extrabold text-white tracking-tight">
                         <span>საქართველოს</span>
                         <span>ფასიანი ქაღალდების</span>
@@ -164,11 +158,11 @@
         <div class="bg-[#0d1526] border border-[#1e293b] w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden">
             <div class="p-4 border-b border-[#1e293b] flex items-center gap-3">
                 <svg class="w-5 h-5 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                <input type="text" id="global-search-input" oninput="runGlobalSearch(this.value)" placeholder="ძიება ISIN კოდით, ემიტენტით, მონაწილით, წესებით ან სიახლეებით..." class="w-full bg-transparent text-white text-sm sm:text-base focus:outline-none placeholder-slate-500">
+                <input type="text" id="global-search-input" oninput="runGlobalSearch(this.value)" placeholder="ძიება ISIN კოდით, ემიტენტით, მონაწილით, საპენსიო სქემით ან ფონდით..." class="w-full bg-transparent text-white text-sm sm:text-base focus:outline-none placeholder-slate-500">
                 <button onclick="closeSearchModal()" class="text-xs px-2.5 py-1 rounded-lg bg-[#0f172a] text-slate-400 hover:text-white border border-[#1e293b]">ESC</button>
             </div>
             <div id="global-search-results" class="max-h-[60vh] overflow-y-auto p-4 space-y-3 text-sm">
-                <div class="text-xs text-slate-400 text-center py-6">აკრიფეთ საძიებო სიტყვა (მაგ: <span class="text-sky-400 font-mono">GE2700604319</span>, <span class="text-sky-400">თიბისი</span>, <span class="text-sky-400">ნიკორა</span>, <span class="text-sky-400">კუპონი</span>)</div>
+                <div class="text-xs text-slate-400 text-center py-6">აკრიფეთ საძიებო სიტყვა (მაგ: <span class="text-sky-400 font-mono">GE2700604319</span>, <span class="text-sky-400">თიბისი</span>, <span class="text-sky-400">საპენსიო</span>, <span class="text-sky-400">ფონდი</span>)</div>
             </div>
         </div>
     </div>
@@ -212,7 +206,6 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 pb-10 border-b border-[#1e293b]">
                 <div class="lg:col-span-2 space-y-4">
-                    <!-- Footer Brand Logo — Transparent Dark-Mode SVG Logo (Georgian Text Only, No White Box) -->
                     <button onclick="navigateTo('home')" class="inline-flex items-center gap-3.5 text-left group focus:outline-none">
                         <svg class="w-16 h-10 sm:w-[74px] sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]" viewBox="0 0 210 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M36 45 C62 14, 152 2, 184 23 C192 29, 193 38, 189 45 L173 45 C176 37, 171 29, 158 25 C128 16, 75 26, 54 45 Z" fill="#FFFFFF"/>
@@ -270,13 +263,14 @@
 
     <script>
         // =========================================================================
-        // 1. STATE & DATA (V3.3 PDF + EXCEL VISUAL REFINEMENTS + HERO SLIDER)
+        // 1. STATE & DATA (V3.4 — PARTICIPANT FILTERS + PENSION SCHEMES & FUNDS)
         // =========================================================================
         let currentLang = 'ka';
         let currentRoute = 'home';
         let currentServiceId = 'registration';
         let currentHeroSlide = 1;
         let heroAutoTimer = null;
+        let participantTypeFilter = 'ALL'; // 'ALL' | 'TRADING_MEMBER' | 'CUSTODIAN_BANK'
 
         const HERO_SLIDES = [
             {
@@ -523,13 +517,77 @@
             { name: 'სს „ლიბერთი ბანკი“', idCode: '203828304', assignDate: '08.05.2018', web: 'www.libertybank.ge', address: 'თბილისი, ი. ჭავჭავაძის გამზ. №74' }
         ];
 
+        // მოვაჭრე წევრები (TRADING_MEMBER) და კასტოდიანი ბანკები (CUSTODIAN_BANK)
         let PARTICIPANTS_LIST = [
-            { name: 'სს „თიბისი ბანკი“', type: 'Bank', idCode: '204854595', license: 'NBG-B-014', web: 'www.tbcbank.ge', address: 'თბილისი, კ. მარჯანიშვილის ქ. №7', phone: '(+995 32) 2 27 27 27' },
-            { name: 'სს „საქართველოს ბანკი“', type: 'Bank', idCode: '204378869', license: 'NBG-B-001', web: 'www.bankofgeorgia.ge', address: 'თბილისი, გაგარინის ქ. №29ა', phone: '(+995 32) 2 444 444' },
-            { name: 'სს „გალტ & თაგარტი“', type: 'Brokerage', idCode: '204875049', license: 'NBG-BR-004', web: 'www.gt.ge', address: 'თბილისი, ა. პუშკინის ქ. №3', phone: '(+995 32) 2 401 111' },
-            { name: 'შპს „თიბისი კაპიტალი“', type: 'Brokerage', idCode: '204929961', license: 'NBG-BR-009', web: 'www.tbccapital.ge', address: 'თბილისი, კ. მარჯანიშვილის ქ. №7', phone: '(+995 32) 2 27 27 27' },
-            { name: 'სს „ლიბერთი ბანკი“', type: 'Bank', idCode: '203828304', license: 'NBG-B-019', web: 'www.libertybank.ge', address: 'თბილისი, ი. ჭავჭავაძის გამზ. №74', phone: '(+995 32) 2 55 55 00' },
-            { name: 'სს „ბაზისბანკი“', type: 'Bank', idCode: '203841833', license: 'NBG-B-022', web: 'www.basisbank.ge', address: 'თბილისი, ქეთევან დედოფლის გამზ. №1', phone: '(+995 32) 2 922 922' }
+            { name: 'სს „თიბისი ბანკი“', category: 'CUSTODIAN_BANK', categoryLabel: 'კასტოდიანი ბანკი', idCode: '204854595', license: 'NBG-B-014', web: 'www.tbcbank.ge', address: 'თბილისი, კ. მარჯანიშვილის ქ. №7', phone: '(+995 32) 2 27 27 27' },
+            { name: 'სს „საქართველოს ბანკი“', category: 'CUSTODIAN_BANK', categoryLabel: 'კასტოდიანი ბანკი', idCode: '204378869', license: 'NBG-B-001', web: 'www.bankofgeorgia.ge', address: 'თბილისი, გაგარინის ქ. №29ა', phone: '(+995 32) 2 444 444' },
+            { name: 'სს „გალტ & თაგარტი“', category: 'TRADING_MEMBER', categoryLabel: 'მოვაჭრე წევრი', idCode: '204875049', license: 'NBG-BR-004', web: 'www.gt.ge', address: 'თბილისი, ა. პუშკინის ქ. №3', phone: '(+995 32) 2 401 111' },
+            { name: 'შპს „თიბისი კაპიტალი“', category: 'TRADING_MEMBER', categoryLabel: 'მოვაჭრე წევრი', idCode: '204929961', license: 'NBG-BR-009', web: 'www.tbccapital.ge', address: 'თბილისი, კ. მარჯანიშვილის ქ. №7', phone: '(+995 32) 2 27 27 27' },
+            { name: 'სს „ლიბერთი ბანკი“', category: 'CUSTODIAN_BANK', categoryLabel: 'კასტოდიანი ბანკი', idCode: '203828304', license: 'NBG-B-019', web: 'www.libertybank.ge', address: 'თბილისი, ი. ჭავჭავაძის გამზ. №74', phone: '(+995 32) 2 55 55 00' },
+            { name: 'სს „ბაზისბანკი“', category: 'CUSTODIAN_BANK', categoryLabel: 'კასტოდიანი ბანკი', idCode: '203841833', license: 'NBG-B-022', web: 'www.basisbank.ge', address: 'თბილისი, ქეთევან დედოფლის გამზ. №1', phone: '(+995 32) 2 922 922' },
+            { name: 'სს „ჰერითიჯ სექიურითიზ“', category: 'TRADING_MEMBER', categoryLabel: 'მოვაჭრე წევრი', idCode: '205214890', license: 'NBG-BR-012', web: 'www.heritagesecurities.ge', address: 'თბილისი, რუსთაველის გამზ. №24', phone: '(+995 32) 2 99 88 77' }
+        ];
+
+        // საპენსიო სქემები
+        let PENSION_SCHEMES_LIST = [
+            {
+                name: 'სსიპ „საქართველოს საპენსიო ფონდი“ (დაგროვებითი საპენსიო სქემა)',
+                company: 'საქართველოს საპენსიო ფონდი',
+                idCode: '405304287',
+                serviceType: 'სპეციალიზებული დეპოზიტარის მომსახურება',
+                startDate: '15.03.2021',
+                web: 'www.pensions.ge',
+                address: 'თბილისი, ყიფშიძის ქ. №7ბ'
+            },
+            {
+                name: 'კორპორაციული საპენსიო სქემა — „თიბისი საპენსიო უზრუნველყოფა“',
+                company: 'სს „თიბისი დაზღვევა“',
+                idCode: '405042804',
+                serviceType: 'სპეციალიზებული დეპოზიტარის მომსახურება',
+                startDate: '10.06.2023',
+                web: 'www.tbcinsurance.ge',
+                address: 'თბილისი, ალ. ყაზბეგის გამზ. №24ბ'
+            },
+            {
+                name: 'კერძო საპენსიო სქემა — „ალდაგი პენსია პლუსი“',
+                company: 'სს „სადაზღვევო კომპანია ალდაგი“',
+                idCode: '404476189',
+                serviceType: 'სპეციალიზებული დეპოზიტარის მომსახურება',
+                startDate: '20.11.2023',
+                web: 'www.aldagi.ge',
+                address: 'თბილისი, დ. აღმაშენებლის ხეივანი №66ა'
+            }
+        ];
+
+        // საინვესტიციო ფონდები
+        let INVESTMENT_FUNDS_LIST = [
+            {
+                fundName: 'საინვესტიციო ფონდი „ფორსაით ლარის ფონდი“',
+                fundType: 'ღია საინვესტიციო ფონდი (UCITS)',
+                amc: 'შპს „ფორსაით ინვესტმენტ გრუპი“',
+                idCode: '405398112',
+                regNumber: 'NBG-IF-001',
+                web: 'www.foresight.ge',
+                address: 'თბილისი, ი. ჭავჭავაძის გამზ. №37მ'
+            },
+            {
+                fundName: '„გალტ & თაგარტ უძრავი ქონების საინვესტიციო ფონდი“',
+                fundType: 'დახურული საინვესტიციო ფონდი (AIF)',
+                amc: 'სს „გალტ & თაგარტ აქტივების მართვა“',
+                idCode: '405482910',
+                regNumber: 'NBG-IF-003',
+                web: 'www.gt.ge',
+                address: 'თბილისი, ა. პუშკინის ქ. №3'
+            },
+            {
+                fundName: '„თიბისი კაპიტალის ფიქსირებული შემოსავლის ფონდი“',
+                fundType: 'ღია საინვესტიციო ფონდი',
+                amc: 'შპს „თიბისი ასეტ მენეჯმენტი“',
+                idCode: '405519402',
+                regNumber: 'NBG-IF-005',
+                web: 'www.tbccapital.ge',
+                address: 'თბილისი, კ. მარჯანიშვილის ქ. №7'
+            }
         ];
 
         const CA_FIXED_INCOME = [
@@ -664,8 +722,10 @@
                 labelKa: 'მონაწილეები და ემიტენტები',
                 labelEn: 'Participants & Issuers',
                 items: [
-                    { id: 'participants', labelKa: 'მონაწილეები', labelEn: 'Participants', desc: 'წევრი კომერციული ბანკები და საბროკერო კომპანიები' },
-                    { id: 'issuers', labelKa: 'ემიტენტები', labelEn: 'Issuers', desc: 'დეპოზიტარში რეგისტრირებული ემიტენტი კომპანიები' }
+                    { id: 'participants', labelKa: 'მონაწილეები', labelEn: 'Participants', desc: 'მოვაჭრე წევრები და კასტოდიანი ბანკები' },
+                    { id: 'issuers', labelKa: 'ემიტენტები', labelEn: 'Issuers', desc: 'დეპოზიტარში რეგისტრირებული ემიტენტი კომპანიები' },
+                    { id: 'pension-schemes', labelKa: 'საპენსიო სქემები', labelEn: 'Pension Schemes', desc: 'კომპანიები და საპენსიო სქემები, რომლებსაც ცენტრალური დეპოზიტარი უწევს სპეციალიზებული დეპოზიტარის მომსახურებას' },
+                    { id: 'investment-funds', labelKa: 'საინვესტიციო ფონდები', labelEn: 'Investment Funds', desc: 'საინვესტიციო ფონდები და აქტივების მმართველი კომპანიები, რომლებსაც ეწევათ სპეციალიზებული დეპოზიტარის მომსახურება' }
                 ]
             },
             {
@@ -731,7 +791,7 @@
                         <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </button>
 
-                    <div class="dropdown-menu absolute left-0 mt-1.5 w-80 rounded-2xl bg-[#0d1526] border border-[#1e293b] shadow-2xl shadow-black/80 p-2 z-50">
+                    <div class="dropdown-menu absolute left-0 mt-1.5 w-80 sm:w-[340px] rounded-2xl bg-[#0d1526] border border-[#1e293b] shadow-2xl shadow-black/80 p-2 z-50">
                         <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 border-b border-[#1e293b] mb-1">
                             ${tabTitle}
                         </div>
@@ -993,9 +1053,9 @@
                                 <span>მონაწილეები (Count)</span>
                                 <span class="p-1.5 rounded-lg bg-blue-500/10 text-blue-400 group-hover:scale-110 transition-transform">↗</span>
                             </div>
-                            <div class="text-2xl sm:text-3xl font-extrabold text-white font-mono tracking-tight">${PARTICIPANTS_LIST.length + 12}</div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white font-mono tracking-tight">${PARTICIPANTS_LIST.length + 11}</div>
                             <div class="text-xs text-slate-300 mt-3 leading-snug font-medium">
-                                მონაწილეების რაოდენობა (ბანკები და საბროკერო კომპანიები)
+                                მონაწილეების რაოდენობა (მოვაჭრე წევრები და კასტოდიანი ბანკები)
                             </div>
                         </button>
                     </div>
@@ -1356,12 +1416,12 @@
                                     📍
                                 </div>
                                 <div class="text-xs font-bold text-white mt-2 relative z-10">Georgian Central Securities Depository (GCSD)</div>
-                                <div class="text-[11px] text-slate-400 relative z-10">ვაჟა-ფშაველას გამზ. 71, მე-7 სართული</div>
+                                <div class="text-[11px] text-slate-400 relative z-10">ვაჟა-ფშაველას გამზ. 71, მე-3 სართული</div>
                             </div>
                         </div>
                     </div>
 
-                    <form onsubmit="event.preventDefault(); showToast('თქვენი შეტყობინება გაიგზავნა მისამართზე info@gse.ge');" class="p-6 rounded-2xl bg-[#0f172a] border border-[#1e293b] space-y-4">
+                    <form onsubmit="event.preventDefault(); showToast('თქვენი შეტყობინება გაიგზავნა მისამართზე info@gcsd.ge');" class="p-6 rounded-2xl bg-[#0f172a] border border-[#1e293b] space-y-4">
                         <h2 class="text-lg font-bold text-white">მოგვწერეთ შეტყობინება</h2>
                         <div>
                             <label class="block text-xs text-slate-400 mb-1.5">სახელი, გვარი / კომპანია</label>
@@ -1382,15 +1442,52 @@
                 </div>
             `,
 
-            'participants': () => `
-                ${renderPageHeader('მონაწილეები და ემიტენტები', 'მონაწილეები', 'დეპოზიტარის სისტემაში ჩართული კომერციული ბანკები და საბროკერო კომპანიები.', 'ბაზრის სუბიექტები')}
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-5">
+            'participants': () => {
+                const filteredParticipants = PARTICIPANTS_LIST.filter(p =>
+                    participantTypeFilter === 'ALL' || p.category === participantTypeFilter
+                );
+                const tradingCount = PARTICIPANTS_LIST.filter(p => p.category === 'TRADING_MEMBER').length;
+                const custodianCount = PARTICIPANTS_LIST.filter(p => p.category === 'CUSTODIAN_BANK').length;
+
+                return `
+                ${renderPageHeader('მონაწილეები და ემიტენტები', 'მონაწილეები', 'დეპოზიტარის სისტემაში ჩართული მოვაჭრე წევრები (საბროკერო კომპანიები) და კასტოდიანი ბანკები.', 'ბაზრის სუბიექტები')}
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+                    <!-- Category Filter Buttons -->
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="participantTypeFilter='ALL'; navigateTo('participants');" class="px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                                participantTypeFilter === 'ALL' ? 'bg-blue-600 text-white shadow-md' : 'bg-[#0f172a] text-slate-300 hover:bg-[#16223b] border border-[#1e293b]'
+                            }">
+                                ყველა (${PARTICIPANTS_LIST.length})
+                            </button>
+                            <button onclick="participantTypeFilter='TRADING_MEMBER'; navigateTo('participants');" class="px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                                participantTypeFilter === 'TRADING_MEMBER' ? 'bg-emerald-600 text-white shadow-md' : 'bg-[#0f172a] text-slate-300 hover:bg-[#16223b] border border-[#1e293b]'
+                            }">
+                                მოვაჭრე წევრები (${tradingCount})
+                            </button>
+                            <button onclick="participantTypeFilter='CUSTODIAN_BANK'; navigateTo('participants');" class="px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                                participantTypeFilter === 'CUSTODIAN_BANK' ? 'bg-sky-600 text-white shadow-md' : 'bg-[#0f172a] text-slate-300 hover:bg-[#16223b] border border-[#1e293b]'
+                            }">
+                                კასტოდიანი ბანკები (${custodianCount})
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-2 text-xs">
+                            <button onclick="navigateTo('pension-schemes')" class="px-3.5 py-2 rounded-xl bg-[#0f172a] hover:bg-[#16223b] border border-[#1e293b] text-sky-400 font-semibold transition-colors">
+                                საპენსიო სქემები →
+                            </button>
+                            <button onclick="navigateTo('investment-funds')" class="px-3.5 py-2 rounded-xl bg-[#0f172a] hover:bg-[#16223b] border border-[#1e293b] text-sky-400 font-semibold transition-colors">
+                                საინვესტიციო ფონდები →
+                            </button>
+                        </div>
+                    </div>
+
                     <div class="overflow-x-auto rounded-2xl border border-[#1e293b] bg-[#0f172a] shadow-xl">
                         <table class="w-full text-left text-sm whitespace-nowrap">
                             <thead class="bg-[#0d1526] text-xs uppercase text-slate-300 border-b border-[#1e293b]">
                                 <tr>
-                                    <th class="px-5 py-4">სახელი</th>
-                                    <th class="px-5 py-4">ტიპი</th>
+                                    <th class="px-5 py-4">მონაწილის დასახელება</th>
+                                    <th class="px-5 py-4">სტატუსი / ტიპი</th>
                                     <th class="px-5 py-4">საიდენტიფიკაციო ნომერი</th>
                                     <th class="px-5 py-4">ლიცენზიის ნომერი</th>
                                     <th class="px-5 py-4">ვებ-გვერდი</th>
@@ -1399,12 +1496,16 @@
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-[#1e293b] text-slate-200">
-                                ${PARTICIPANTS_LIST.map(p => `
+                                ${filteredParticipants.map(p => `
                                     <tr class="hover:bg-[#16223b] transition-colors">
                                         <td class="px-5 py-4 font-bold text-white">${p.name}</td>
                                         <td class="px-5 py-4">
-                                            <span class="px-2.5 py-1 rounded-md text-xs font-mono ${p.type === 'Bank' ? 'bg-blue-500/15 text-sky-400 border border-sky-500/30' : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'}">
-                                                ${p.type === 'Bank' ? 'Bank (ბანკი)' : 'Brokerage (საბროკერო)'}
+                                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold ${
+                                                p.category === 'CUSTODIAN_BANK'
+                                                    ? 'bg-sky-500/15 text-sky-400 border border-sky-500/30'
+                                                    : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                                            }">
+                                                ${p.categoryLabel}
                                             </span>
                                         </td>
                                         <td class="px-5 py-4 font-mono">${p.idCode}</td>
@@ -1417,8 +1518,8 @@
                             </tbody>
                         </table>
                     </div>
-                </div>
-            `,
+                </div>`;
+            },
 
             'issuers': () => `
                 ${renderPageHeader('მონაწილეები და ემიტენტები', 'ემიტენტები', 'კომპანიები, რომელთა ფასიანი ქაღალდებიც აღრიცხულია საქართველოს ცენტრალურ დეპოზიტარში.', 'ბაზრის სუბიექტები')}
@@ -1442,6 +1543,96 @@
                                         <td class="px-5 py-4 font-mono">${iss.assignDate}</td>
                                         <td class="px-5 py-4 font-mono text-sky-400">${iss.web}</td>
                                         <td class="px-5 py-4 text-slate-300">${iss.address}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `,
+
+            'pension-schemes': () => `
+                ${renderPageHeader('მონაწილეები და ემიტენტები', 'საპენსიო სქემები', 'კომპანიები და საპენსიო სქემები, რომლებსაც ცენტრალური დეპოზიტარი უწევს სპეციალიზებული დეპოზიტარის მომსახურებას.', 'სპეციალიზებული დეპოზიტარი')}
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+                    <div class="p-5 rounded-2xl bg-[#0d1526] border border-[#1e293b] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            კომპანიები და საპენსიო სქემები, რომლებსაც ცენტრალური დეპოზიტარი უწევს სპეციალიზებული დეპოზიტარის მომსახურებას.
+                        </p>
+                        <button onclick="openServiceDetail('specialized')" class="px-4 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600 text-sky-300 hover:text-white border border-sky-500/30 text-xs font-bold transition-all shrink-0 self-start sm:self-auto">
+                            მომსახურების პირობები →
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-2xl border border-[#1e293b] bg-[#0f172a] shadow-xl">
+                        <table class="w-full text-left text-sm whitespace-nowrap">
+                            <thead class="bg-[#0d1526] text-xs uppercase text-slate-300 border-b border-[#1e293b]">
+                                <tr>
+                                    <th class="px-5 py-4">საპენსიო სქემის დასახელება</th>
+                                    <th class="px-5 py-4">კომპანია / დამფუძნებელი</th>
+                                    <th class="px-5 py-4">საიდენტიფიკაციო ნომერი</th>
+                                    <th class="px-5 py-4">მომსახურების ტიპი</th>
+                                    <th class="px-5 py-4">ხელშეკრულების თარიღი</th>
+                                    <th class="px-5 py-4">ვებ-გვერდი</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[#1e293b] text-slate-200">
+                                ${PENSION_SCHEMES_LIST.map(ps => `
+                                    <tr class="hover:bg-[#16223b] transition-colors">
+                                        <td class="px-5 py-4 font-bold text-white">${ps.name}</td>
+                                        <td class="px-5 py-4 text-slate-300">${ps.company}</td>
+                                        <td class="px-5 py-4 font-mono text-amber-400">${ps.idCode}</td>
+                                        <td class="px-5 py-4">
+                                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                                ${ps.serviceType}
+                                            </span>
+                                        </td>
+                                        <td class="px-5 py-4 font-mono text-slate-300">${ps.startDate}</td>
+                                        <td class="px-5 py-4 font-mono text-sky-400">${ps.web}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `,
+
+            'investment-funds': () => `
+                ${renderPageHeader('მონაწილეები და ემიტენტები', 'საინვესტიციო ფონდები', 'საინვესტიციო ფონდები და აქტივების მმართველი კომპანიები, რომლებსაც ეწევათ სპეციალიზებული დეპოზიტარის მომსახურება.', 'სპეციალიზებული დეპოზიტარი')}
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+                    <div class="p-5 rounded-2xl bg-[#0d1526] border border-[#1e293b] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            საინვესტიციო ფონდები და აქტივების მმართველი კომპანიები, რომლებსაც ეწევათ სპეციალიზებული დეპოზიტარის მომსახურება.
+                        </p>
+                        <button onclick="openServiceDetail('specialized')" class="px-4 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600 text-sky-300 hover:text-white border border-sky-500/30 text-xs font-bold transition-all shrink-0 self-start sm:self-auto">
+                            მომსახურების პირობები →
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-2xl border border-[#1e293b] bg-[#0f172a] shadow-xl">
+                        <table class="w-full text-left text-sm whitespace-nowrap">
+                            <thead class="bg-[#0d1526] text-xs uppercase text-slate-300 border-b border-[#1e293b]">
+                                <tr>
+                                    <th class="px-5 py-4">საინვესტიციო ფონდის დასახელება</th>
+                                    <th class="px-5 py-4">ფონდის ტიპი</th>
+                                    <th class="px-5 py-4">აქტივების მმართველი კომპანია</th>
+                                    <th class="px-5 py-4">საიდენტიფიკაციო ნომერი</th>
+                                    <th class="px-5 py-4">სარეგისტრაციო კოდი</th>
+                                    <th class="px-5 py-4">ვებ-გვერდი</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[#1e293b] text-slate-200">
+                                ${INVESTMENT_FUNDS_LIST.map(f => `
+                                    <tr class="hover:bg-[#16223b] transition-colors">
+                                        <td class="px-5 py-4 font-bold text-white">${f.fundName}</td>
+                                        <td class="px-5 py-4">
+                                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                                                ${f.fundType}
+                                            </span>
+                                        </td>
+                                        <td class="px-5 py-4 text-slate-200 font-medium">${f.amc}</td>
+                                        <td class="px-5 py-4 font-mono text-amber-400">${f.idCode}</td>
+                                        <td class="px-5 py-4 font-mono text-slate-300">${f.regNumber}</td>
+                                        <td class="px-5 py-4 font-mono text-sky-400">${f.web}</td>
                                     </tr>
                                 `).join('')}
                             </tbody>
@@ -1941,7 +2132,7 @@
             const box = document.getElementById('global-search-results');
             const query = q.trim().toLowerCase();
             if (!query) {
-                box.innerHTML = `<div class="text-xs text-slate-400 text-center py-6">აკრიფეთ საძიებო სიტყვა (მაგ: <span class="text-sky-400 font-mono">GE2700604319</span>, <span class="text-sky-400">თიბისი</span>, <span class="text-sky-400">ნიკორა</span>)</div>`;
+                box.innerHTML = `<div class="text-xs text-slate-400 text-center py-6">აკრიფეთ საძიებო სიტყვა (მაგ: <span class="text-sky-400 font-mono">GE2700604319</span>, <span class="text-sky-400">თიბისი</span>, <span class="text-sky-400">საპენსიო</span>, <span class="text-sky-400">ფონდი</span>)</div>`;
                 return;
             }
 
@@ -1952,8 +2143,18 @@
                 }
             });
             PARTICIPANTS_LIST.forEach(p => {
-                if (p.name.toLowerCase().includes(query) || p.idCode.includes(query)) {
-                    matches.push({ type: 'მონაწილე', title: p.name, sub: `${p.type} • ლიცენზია: ${p.license}`, route: 'participants' });
+                if (p.name.toLowerCase().includes(query) || p.idCode.includes(query) || p.categoryLabel.toLowerCase().includes(query)) {
+                    matches.push({ type: 'მონაწილე', title: p.name, sub: `${p.categoryLabel} • ლიცენზია: ${p.license}`, route: 'participants' });
+                }
+            });
+            PENSION_SCHEMES_LIST.forEach(ps => {
+                if (ps.name.toLowerCase().includes(query) || ps.company.toLowerCase().includes(query) || ps.idCode.includes(query)) {
+                    matches.push({ type: 'საპენსიო სქემა', title: ps.name, sub: `${ps.company} • ${ps.serviceType}`, route: 'pension-schemes' });
+                }
+            });
+            INVESTMENT_FUNDS_LIST.forEach(f => {
+                if (f.fundName.toLowerCase().includes(query) || f.amc.toLowerCase().includes(query) || f.idCode.includes(query)) {
+                    matches.push({ type: 'საინვესტიციო ფონდი', title: f.fundName, sub: `${f.fundType} • ${f.amc}`, route: 'investment-funds' });
                 }
             });
             SERVICES_DATA.forEach(srv => {
@@ -2023,35 +2224,32 @@
                             </button>
                         </form>
 
-                        <form onsubmit="handleAddSecurity(event)" class="p-5 rounded-2xl bg-[#0f172a] border border-[#1e293b] space-y-3">
-                            <h4 class="text-sm font-bold text-white border-b border-[#1e293b] pb-2">ახალი ფასიანი ქაღალდის დამატება</h4>
-                            <input id="cms-sec-issuer" required placeholder="ემიტენტი (მაგ: სს „ევროკრედიტი“)" class="w-full px-3 py-2 rounded-lg bg-[#080e1a] border border-[#1e293b] text-xs text-white">
+                        <form onsubmit="handleAddParticipant(event)" class="p-5 rounded-2xl bg-[#0f172a] border border-[#1e293b] space-y-3">
+                            <h4 class="text-sm font-bold text-white border-b border-[#1e293b] pb-2">მონაწილის / ფონდის დამატება</h4>
+                            <select id="cms-part-cat" class="w-full px-3 py-2 rounded-lg bg-[#080e1a] border border-[#1e293b] text-xs text-white">
+                                <option value="TRADING_MEMBER">მოვაჭრე წევრი</option>
+                                <option value="CUSTODIAN_BANK">კასტოდიანი ბანკი</option>
+                            </select>
+                            <input id="cms-part-name" required placeholder="დასახელება (მაგ: შპს „ალფა კაპიტალი“)" class="w-full px-3 py-2 rounded-lg bg-[#080e1a] border border-[#1e293b] text-xs text-white">
                             <div class="grid grid-cols-2 gap-2">
-                                <input id="cms-sec-isin" required placeholder="ISIN (GE2700604999)" class="w-full px-3 py-2 rounded-lg bg-[#080e1a] border border-[#1e293b] text-xs text-white font-mono">
-                                <select id="cms-sec-ccy" class="w-full px-3 py-2 rounded-lg bg-[#080e1a] border border-[#1e293b] text-xs text-white">
-                                    <option value="GEL">GEL</option>
-                                    <option value="USD">USD</option>
-                                    <option value="EUR">EUR</option>
-                                </select>
+                                <input id="cms-part-id" required placeholder="საიდენტიფიკაციო კოდი" class="w-full px-3 py-2 rounded-lg bg-[#080e1a] border border-[#1e293b] text-xs text-white font-mono">
+                                <input id="cms-part-lic" required placeholder="ლიცენზია (NBG-BR-015)" class="w-full px-3 py-2 rounded-lg bg-[#080e1a] border border-[#1e293b] text-xs text-white font-mono">
                             </div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <input id="cms-sec-vol" required placeholder="მოცულობა (15,000,000)" class="w-full px-3 py-2 rounded-lg bg-[#080e1a] border border-[#1e293b] text-xs text-white font-mono">
-                                <input id="cms-sec-rate" required placeholder="განაკვეთი (8.00%)" class="w-full px-3 py-2 rounded-lg bg-[#080e1a] border border-[#1e293b] text-xs text-white">
-                            </div>
+                            <input id="cms-part-web" required placeholder="ვებ-გვერდი (www.example.ge)" class="w-full px-3 py-2 rounded-lg bg-[#080e1a] border border-[#1e293b] text-xs text-white font-mono">
                             <button type="submit" class="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white transition-colors">
-                                რეესტრში დამატება და ნახვა
+                                მონაწილის დამატება და ნახვა
                             </button>
                         </form>
 
                         <div class="p-5 rounded-2xl bg-[#0f172a] border border-[#1e293b] space-y-3">
                             <h4 class="text-sm font-bold text-white border-b border-[#1e293b] pb-2">ადმინისტრატორის ფუნქციონალი</h4>
                             <ul class="space-y-2 text-xs text-slate-300">
-                                <li>✅ მთავარი ტაბებისა და სერვისების ტექსტების რედაქტირება</li>
-                                <li>✅ ახალი მონაწილის, ემიტენტის და ფ/ქ-ის დამატება</li>
+                                <li>✅ მოვაჭრე წევრებისა და კასტოდიანი ბანკების რეესტრის მართვა</li>
+                                <li>✅ საპენსიო სქემებისა და საინვესტიციო ფონდების დამატება</li>
+                                <li>✅ ემიტენტებისა და ფ/ქ-ების რეესტრის განახლება</li>
                                 <li>✅ კორპორაციული ქმედებების Excel ცხრილების ატვირთვა</li>
                                 <li>✅ წესებისა და ანგარიშგებების PDF ფაილების ატვირთვა</li>
-                                <li>✅ სერვისის პასუხისმგებელი პირების ფოტოსა და ბიოს მართვა</li>
-                                <li>✅ პარტნიორი ბანერების (PNG) ატვირთვა და რიგითობის შეცვლა</li>
+                                <li>✅ სერვისის პასუხისმგებელი პირების ბიოს და კონტაქტების მართვა</li>
                                 <li>✅ სოც. მედიის შეზღუდული მომხმარებლის როლის მინიჭება</li>
                             </ul>
                         </div>
@@ -2127,27 +2325,23 @@
             navigateTo('home');
         }
 
-        function handleAddSecurity(e) {
+        function handleAddParticipant(e) {
             e.preventDefault();
-            SECURITIES_LIST.unshift({
-                issuer: document.getElementById('cms-sec-issuer').value,
-                type: 'კორპორაციული ობლიგაცია',
-                code: '#NEW01',
-                isin: document.getElementById('cms-sec-isin').value.toUpperCase(),
-                nominal: '1,000',
-                currency: document.getElementById('cms-sec-ccy').value,
-                totalVolume: document.getElementById('cms-sec-vol').value,
-                issueDate: '30.11.2026',
-                maturityDate: '30.11.2029',
-                interestRate: document.getElementById('cms-sec-rate').value,
-                couponFreq: 'კვარტალური',
-                exchange: 'GSE',
-                idCode: '405998877',
-                assignDate: '30.11.2026'
+            const cat = document.getElementById('cms-part-cat').value;
+            PARTICIPANTS_LIST.unshift({
+                name: document.getElementById('cms-part-name').value.trim(),
+                category: cat,
+                categoryLabel: cat === 'CUSTODIAN_BANK' ? 'კასტოდიანი ბანკი' : 'მოვაჭრე წევრი',
+                idCode: document.getElementById('cms-part-id').value.trim(),
+                license: document.getElementById('cms-part-lic').value.trim(),
+                web: document.getElementById('cms-part-web').value.trim(),
+                address: 'თბილისი, ვაჟა-ფშაველას გამზ. №71',
+                phone: '(+995 32) 2 500 211'
             });
             closeAdminModal();
-            showToast('ახალი ფასიანი ქაღალდი წარმატებით დაემატა რეესტრში!');
-            navigateTo('admitted-securities');
+            participantTypeFilter = cat;
+            showToast('ახალი მონაწილე წარმატებით დაემატა!');
+            navigateTo('participants');
         }
 
         function handleAddBlogPost(e) {
