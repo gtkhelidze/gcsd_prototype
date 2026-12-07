@@ -86,7 +86,7 @@
         <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
             <div class="flex items-center gap-2.5">
                 <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="text-slate-300 font-medium">GCSD ოფიციალური პორტალი — V3.4 სპეციფიკაცია და განახლებული სტრუქტურა</span>
+                <span class="text-slate-300 font-medium">GCSD ოფიციალური პორტალი — V3.5 სპეციფიკაცია და განახლებული სტრუქტურა</span>
             </div>
             <div class="flex items-center gap-3 sm:gap-4">
                 <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0f172a] hover:bg-blue-600/20 text-sky-400 border border-[#1e293b] hover:border-sky-500/40 transition-all font-medium">
@@ -263,7 +263,7 @@
 
     <script>
         // =========================================================================
-        // 1. STATE & DATA (V3.4 — PARTICIPANT FILTERS + PENSION SCHEMES & FUNDS)
+        // 1. STATE & DATA (V3.5 — ISSUER COLUMN ADDED TO CORPORATE ACTIONS)
         // =========================================================================
         let currentLang = 'ka';
         let currentRoute = 'home';
@@ -591,28 +591,28 @@
         ];
 
         const CA_FIXED_INCOME = [
-            { no: 1, isin: 'GE2700604475', corp: 'GE27006044750002', type: 'Coupon', payDate: '2/17/2026', recDate: '2/14/2026', calcDate: '2/17/2026', procStatus: 'Performed', status: 'Complete', amount: '750,000 GEL' },
-            { no: 2, isin: 'GE2700604475', corp: 'GE27006044750003', type: 'Coupon', payDate: '5/18/2026', recDate: '5/15/2026', calcDate: '5/18/2026', procStatus: 'Performed', status: 'Complete', amount: '742,500 GEL' },
-            { no: 3, isin: 'GE2700604517', corp: 'GE27006045170004', type: 'Coupon', payDate: '10/12/2026', recDate: '10/09/2026', calcDate: '10/12/2026', procStatus: 'Performed', status: 'Complete', amount: '3,000,000 USD' },
-            { no: 4, isin: 'GE2700604475', corp: 'GE27006044750005', type: 'Coupon', payDate: '12/17/2026', recDate: '12/14/2026', calcDate: '12/17/2026', procStatus: 'Unperformed', status: 'Active', amount: '738,000 GEL' },
-            { no: 5, isin: 'GE2700604319', corp: 'GE27006043190006', type: 'Coupon', payDate: '12/22/2026', recDate: '12/19/2026', calcDate: '12/22/2026', procStatus: 'Unperformed', status: 'Active', amount: '468,750 EUR' },
-            { no: 6, isin: 'GE2700604475', corp: 'GE27006044750001', type: 'Total Redemption', payDate: '2/17/2028', recDate: '2/14/2028', calcDate: '2/17/2028', procStatus: 'Unperformed', status: 'Active', amount: '30,000,000 GEL' }
+            { no: 1, issuer: 'სს „თიბისი ლიზინგი“', isin: 'GE2700604475', corp: 'GE27006044750002', type: 'Coupon', payDate: '2/17/2026', recDate: '2/14/2026', calcDate: '2/17/2026', procStatus: 'Performed', status: 'Complete', amount: '750,000 GEL' },
+            { no: 2, issuer: 'სს „თიბისი ლიზინგი“', isin: 'GE2700604475', corp: 'GE27006044750003', type: 'Coupon', payDate: '5/18/2026', recDate: '5/15/2026', calcDate: '5/18/2026', procStatus: 'Performed', status: 'Complete', amount: '742,500 GEL' },
+            { no: 3, issuer: 'სს „საქართველოს განახლებადი ენერგია“', isin: 'GE2700604517', corp: 'GE27006045170004', type: 'Coupon', payDate: '10/12/2026', recDate: '10/09/2026', calcDate: '10/12/2026', procStatus: 'Performed', status: 'Complete', amount: '3,000,000 USD' },
+            { no: 4, issuer: 'სს „თიბისი ლიზინგი“', isin: 'GE2700604475', corp: 'GE27006044750005', type: 'Coupon', payDate: '12/17/2026', recDate: '12/14/2026', calcDate: '12/17/2026', procStatus: 'Unperformed', status: 'Active', amount: '738,000 GEL' },
+            { no: 5, issuer: 'სს „თეგეტა მოტორსი“', isin: 'GE2700604319', corp: 'GE27006043190006', type: 'Coupon', payDate: '12/22/2026', recDate: '12/19/2026', calcDate: '12/22/2026', procStatus: 'Unperformed', status: 'Active', amount: '468,750 EUR' },
+            { no: 6, issuer: 'სს „თიბისი ლიზინგი“', isin: 'GE2700604475', corp: 'GE27006044750001', type: 'Total Redemption', payDate: '2/17/2028', recDate: '2/14/2028', calcDate: '2/17/2028', procStatus: 'Unperformed', status: 'Active', amount: '30,000,000 GEL' }
         ];
 
         const CA_DIVIDENDS = [
-            { no: 1, isin: 'GE1100001024', corp: 'GE11000010240001', type: 'Dividend', recDate: '05/10/2026', payDate: '05/17/2026', perShare: '0.025', amount: '1,370,500', ccy: 'GEL', status: 'Complete' },
-            { no: 2, isin: 'GE1100001088', corp: 'GE11000010880003', type: 'Dividend', recDate: '12/10/2026', payDate: '12/18/2026', perShare: '1.450', amount: '2,900,000', ccy: 'GEL', status: 'Future' }
+            { no: 1, issuer: 'სს „ლიბერთი ბანკი“', isin: 'GE1100001024', corp: 'GE11000010240001', type: 'Dividend', recDate: '05/10/2026', payDate: '05/17/2026', perShare: '0.025', amount: '1,370,500', ccy: 'GEL', status: 'Complete' },
+            { no: 2, issuer: 'სს „თელასი“', isin: 'GE1100001088', corp: 'GE11000010880003', type: 'Dividend', recDate: '12/10/2026', payDate: '12/18/2026', perShare: '1.450', amount: '2,900,000', ccy: 'GEL', status: 'Future' }
         ];
 
         const CA_FUNDS = [
-            { no: 1, isin: 'GE3100009012', corp: 'GE31000090120001', type: 'Fund Distribution', recDate: '09/25/2026', payDate: '09/30/2026', perShare: '12.40', amount: '620,000', ccy: 'GEL', status: 'Complete' },
-            { no: 2, isin: 'GE3100009045', corp: 'GE31000090450002', type: 'Fund Distribution', recDate: '12/20/2026', payDate: '12/28/2026', perShare: '8.15', amount: '407,500', ccy: 'USD', status: 'Future' }
+            { no: 1, issuer: 'საინვესტიციო ფონდი „ფორსაით ლარის ფონდი“', isin: 'GE3100009012', corp: 'GE31000090120001', type: 'Fund Distribution', recDate: '09/25/2026', payDate: '09/30/2026', perShare: '12.40', amount: '620,000', ccy: 'GEL', status: 'Complete' },
+            { no: 2, issuer: '„გალტ & თაგარტ უძრავი ქონების საინვესტიციო ფონდი“', isin: 'GE3100009045', corp: 'GE31000090450002', type: 'Fund Distribution', recDate: '12/20/2026', payDate: '12/28/2026', perShare: '8.15', amount: '407,500', ccy: 'USD', status: 'Future' }
         ];
 
         const CA_OTHER = [
-            { no: 1, isin: 'GE1100001024', corp: 'GE11000010240002', type: 'Bonus Stock Issue', recDate: '06/10/2026', actionDate: '06/20/2026', ratio: '3:5' },
-            { no: 2, isin: 'GE1100001088', corp: 'GE11000010880004', type: 'Stock Split', recDate: '08/01/2026', actionDate: '08/10/2026', ratio: '2:1' },
-            { no: 3, isin: 'GE1100001120', corp: 'GE11000011200001', type: 'Reverse Stock Split', recDate: '10/01/2026', actionDate: '10/10/2026', ratio: '1:5' }
+            { no: 1, issuer: 'სს „ლიბერთი ბანკი“', isin: 'GE1100001024', corp: 'GE11000010240002', type: 'Bonus Stock Issue', recDate: '06/10/2026', actionDate: '06/20/2026', ratio: '3:5' },
+            { no: 2, issuer: 'სს „თელასი“', isin: 'GE1100001088', corp: 'GE11000010880004', type: 'Stock Split', recDate: '08/01/2026', actionDate: '08/10/2026', ratio: '2:1' },
+            { no: 3, issuer: 'სს „ქართული ღვინო“', isin: 'GE1100001120', corp: 'GE11000011200001', type: 'Reverse Stock Split', recDate: '10/01/2026', actionDate: '10/10/2026', ratio: '1:5' }
         ];
 
         let NEWS_LIST = [
@@ -1452,7 +1452,6 @@
                 return `
                 ${renderPageHeader('მონაწილეები და ემიტენტები', 'მონაწილეები', 'დეპოზიტარის სისტემაში ჩართული მოვაჭრე წევრები (საბროკერო კომპანიები) და კასტოდიანი ბანკები.', 'ბაზრის სუბიექტები')}
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-                    <!-- Category Filter Buttons -->
                     <div class="flex flex-wrap items-center justify-between gap-4">
                         <div class="flex flex-wrap gap-2">
                             <button onclick="participantTypeFilter='ALL'; navigateTo('participants');" class="px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
@@ -2009,6 +2008,7 @@
                     <thead class="bg-[#0d1526] text-[11px] uppercase text-slate-300 border-b border-[#1e293b]">
                         <tr>
                             <th class="px-4 py-3.5">No.</th>
+                            <th class="px-4 py-3.5">ემიტენტი / Issuer</th>
                             <th class="px-4 py-3.5">ISIN</th>
                             <th class="px-4 py-3.5">CORP</th>
                             <th class="px-4 py-3.5">Corporate Action Type</th>
@@ -2024,6 +2024,7 @@
                         ${CA_FIXED_INCOME.map(r => `
                             <tr class="hover:bg-[#16223b]">
                                 <td class="px-4 py-3.5">${r.no}</td>
+                                <td class="px-4 py-3.5 font-sans font-bold text-white">${r.issuer}</td>
                                 <td class="px-4 py-3.5 text-amber-400 font-bold">${r.isin}</td>
                                 <td class="px-4 py-3.5 text-slate-300">${r.corp}</td>
                                 <td class="px-4 py-3.5 font-sans font-semibold text-white">${r.type}</td>
@@ -2051,6 +2052,7 @@
                         <thead class="bg-[#0d1526] text-[11px] uppercase text-slate-300 border-b border-[#1e293b]">
                             <tr>
                                 <th class="px-4 py-3.5">No.</th>
+                                <th class="px-4 py-3.5">ემიტენტი / Issuer</th>
                                 <th class="px-4 py-3.5">ISIN</th>
                                 <th class="px-4 py-3.5">CORP</th>
                                 <th class="px-4 py-3.5">Corporate Action Type</th>
@@ -2066,6 +2068,7 @@
                             ${rows.map(r => `
                                 <tr class="hover:bg-[#16223b]">
                                     <td class="px-4 py-3.5">${r.no}</td>
+                                    <td class="px-4 py-3.5 font-sans font-bold text-white">${r.issuer}</td>
                                     <td class="px-4 py-3.5 text-amber-400 font-bold">${r.isin}</td>
                                     <td class="px-4 py-3.5">${r.corp}</td>
                                     <td class="px-4 py-3.5 font-sans font-semibold text-white">${r.type}</td>
@@ -2092,6 +2095,7 @@
                         <thead class="bg-[#0d1526] text-[11px] uppercase text-slate-300 border-b border-[#1e293b]">
                             <tr>
                                 <th class="px-4 py-3.5">No.</th>
+                                <th class="px-4 py-3.5">ემიტენტი / Issuer</th>
                                 <th class="px-4 py-3.5">ISIN</th>
                                 <th class="px-4 py-3.5">CORP</th>
                                 <th class="px-4 py-3.5">Corporate Action Type</th>
@@ -2104,6 +2108,7 @@
                             ${CA_OTHER.map(r => `
                                 <tr class="hover:bg-[#16223b]">
                                     <td class="px-4 py-3.5">${r.no}</td>
+                                    <td class="px-4 py-3.5 font-sans font-bold text-white">${r.issuer}</td>
                                     <td class="px-4 py-3.5 text-amber-400 font-bold">${r.isin}</td>
                                     <td class="px-4 py-3.5">${r.corp}</td>
                                     <td class="px-4 py-3.5 font-sans font-semibold text-white">${r.type}</td>
@@ -2140,6 +2145,11 @@
             SECURITIES_LIST.forEach(s => {
                 if (s.isin.toLowerCase().includes(query) || s.issuer.toLowerCase().includes(query) || s.code.toLowerCase().includes(query)) {
                     matches.push({ type: 'ფასიანი ქაღალდი', title: `${s.isin} — ${s.issuer}`, sub: `${s.type} • ${s.totalVolume} ${s.currency}`, route: 'admitted-securities' });
+                }
+            });
+            CA_FIXED_INCOME.forEach(ca => {
+                if (ca.issuer.toLowerCase().includes(query) || ca.isin.toLowerCase().includes(query)) {
+                    matches.push({ type: 'კორპორაციული ქმედება', title: `${ca.issuer} — ${ca.isin}`, sub: `${ca.type} • ${ca.amount} (${ca.payDate})`, route: 'corporate-actions' });
                 }
             });
             PARTICIPANTS_LIST.forEach(p => {
